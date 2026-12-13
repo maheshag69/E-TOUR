@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-TOUR Singapore Attraction E-Tickets — Order Form &amp; Price Manager</title>
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-light: #ccfbf1;
+    --teal-soft: #f0fdfa;
+    --crimson: #b91c1c;
+    --crimson-dark: #991b1b;
+    --crimson-light: #fee2e2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --whatsapp: #16a34a;
+    --whatsapp-dark: #15803d;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Top Utility Bar */
+  .top-utility {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 9px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    border-bottom: 2px solid var(--teal);
+  }
+  .utility-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+  }
+  .utility-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* E-TOUR Hero Banner with Skyline & Circular Logo */
+  .etour-hero {
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 78%, #0d9488 78%, #0f766e 100%);
+    border-bottom: 4px solid var(--crimson);
+    position: relative;
+    overflow: hidden;
+  }
+  .skyline-backdrop {
+    width: 100%;
+    max-height: 195px;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-overlay-wrap {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 14px 18px 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hero-brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--crimson);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  }
+  .logo-circle-box {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .logo-circle-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .hero-titles h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .hero-titles h1 .brand-e { color: var(--crimson); }
+  .hero-titles h1 .brand-tur { color: #0f172a; }
+  .hero-contact-strip {
+    margin: 6px 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .badge-wa {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 4px 11px;
+    border-radius: 99px;
+  }
+  .badge-email {
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+    padding: 4px 11px;
+    border-radius: 99px;
+  }
+  .hero-date-pill {
+    background: #0f172a;
+    color: #fde047;
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 15.5px;
+    border: 1.5px solid #fde047;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+
+  /* Buttons & Form Inputs */
+  button {
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: var(--teal-dark); }
+  .btn-crimson { background: var(--crimson); color: #fff; }
+  .btn-crimson:hover { background: var(--crimson-dark); }
+  .btn-whatsapp {
+    background: var(--whatsapp);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 14px 18px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  }
+  .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-amber:hover { background: #b45309; }
+  .btn-dark { background: #1e293b; color: #f8fafc; border-color: #334155; }
+  .btn-dark:hover { background: #334155; }
+  .btn-outline { background: #fff; color: #1e293b; border-color: var(--border); }
+  .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+  .btn-danger:hover { background: #fecaca; }
+  .btn-sm { padding: 7px 12px; font-size: 14.5px; }
+
+  input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16.5px;
+    color: var(--text);
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+  }
+
+  /* =========================================================
+     CUSTOMER ORDER FORM LAYOUT
+     ========================================================= */
+  .customer-layout {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .customer-layout {
+      grid-template-columns: 1fr;
+      padding-bottom: 92px;
+    }
+  }
+
+  .filter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .cat-pill {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 99px;
+    padding: 6px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cat-pill.active {
+    background: var(--teal);
+    color: #ffffff;
+    border-color: var(--teal);
+  }
+
+  .cat-section { margin-bottom: 22px; }
+  .cat-heading {
+    background: linear-gradient(90deg, var(--teal-soft) 0%, #ffffff 100%);
+    color: var(--teal-dark);
+    border-left: 5px solid var(--crimson);
+    border-top: 1px solid #99f6e4;
+    border-bottom: 1px solid #99f6e4;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 10px 0;
+  }
+
+  .ticket-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ticket-card.has-qty {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    box-shadow: 0 3px 10px rgba(13, 148, 136, 0.12);
+  }
+  .ticket-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .ticket-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .ticket-terms {
+    margin: 3px 0 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Attraction Meta Badges (Hours, Last Entry, Duration, Child Age) */
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+  }
+  .meta-badge.hours {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+  }
+  .meta-badge.last-entry {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+  }
+  .meta-badge.duration {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+  }
+  .meta-badge.child-age {
+    background: #fdf2f8;
+    color: #9d174d;
+    border-color: #fbcfe8;
+  }
+  .meta-badge.ticket-type {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+  }
+
+  .line-subtotal-pill {
+    background: var(--crimson);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .tiers-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .tier-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 7px 11px;
+    min-width: 195px;
+    flex: 1 1 200px;
+  }
+  .ticket-card.has-qty .tier-chip { background: #ffffff; }
+  .tier-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .tier-cost {
+    display: block;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--teal-dark);
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .step-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: 900;
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .step-btn:hover { background: #cbd5e1; }
+  .step-btn.add {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .step-btn.add:hover { background: var(--teal-dark); }
+  .step-count {
+    min-width: 24px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  /* Sticky Right Cart Panel */
+  .cart-panel {
+    position: sticky;
+    top: 14px;
+    background: var(--card);
+    border: 2px solid var(--teal);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+  .cart-header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, #0f172a 100%);
+    color: #fff;
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--crimson);
+  }
+  .cart-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .cart-badge {
+    background: #fde047;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .cart-body { padding: 14px 16px; }
+  .cust-inputs {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .cust-inputs label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .cart-scroll {
+    max-height: 260px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+  }
+  .cart-empty {
+    text-align: center;
+    padding: 20px 12px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 14px;
+  }
+  .cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13.5px;
+  }
+  .cart-row-name { font-weight: 700; color: #0f172a; }
+  .cart-row-meta { font-size: 12.5px; color: var(--muted); }
+  .cart-row-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .cart-row-price { font-weight: 800; color: var(--teal-dark); }
+  .mini-del {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .grand-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal);
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin-bottom: 11px;
+  }
+  .grand-total-box span:first-child {
+    font-weight: 800;
+    color: var(--teal-dark);
+    font-size: 15px;
+  }
+  .grand-total-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--crimson);
+  }
+  .terms-callout {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    padding: 8px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: #78350f;
+    margin-bottom: 12px;
+    line-height: 1.38;
+  }
+  .cart-btn-stack { display: grid; gap: 8px; }
+  .cart-btn-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  /* Page Footer */
+  .site-footer {
+    max-width: 1340px;
+    margin: 10px auto 30px auto;
+    padding: 0 16px;
+  }
+  .footer-card {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    border-top: 4px solid var(--teal);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .footer-card strong { color: #fde047; }
+
+  /* Mobile Floating Bar */
+  .mobile-cart-bar { display: none; }
+  @media (max-width: 980px) {
+    .mobile-cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--teal);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.25);
+    }
+  }
+
+  /* =========================================================
+     ADMIN MODE PANEL
+     ========================================================= */
+  .admin-panel {
+    display: none;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .admin-panel.active { display: block; }
+  .customer-layout.hidden, .site-footer.hidden { display: none; }
+
+  .admin-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .admin-card-head {
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .admin-card-head h2 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .admin-card-body { padding: 15px 16px; }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-soft);
+    border: 1px solid #99f6e4;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .admin-table-wrap {
+    overflow-x: auto;
+    max-height: 620px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  table.admin-table th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 8px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  table.admin-table td {
+    padding: 6px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.admin-table input { padding: 6px 8px; font-size: 14px; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.32);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+  .modal-box.pin-box { max-width: 410px; }
+  .modal-head {
+    background: #0f172a;
+    color: #fff;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--teal);
+  }
+  .modal-head h3 { margin: 0; font-size: 18.5px; }
+  .modal-body { padding: 17px 18px; overflow-y: auto; font-size: 16px; }
+  .modal-foot {
+    padding: 13px 18px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 15.5px;
+    border-left: 4px solid var(--teal);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    z-index: 300;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Top Utility Bar -->
+<div class="top-utility">
+  <div class="utility-left">
+    <span class="live-dot"></span>
+    <span>E-TOUR Singapore Attraction E-Tickets • Official Instant Quote &amp; Booking Form</span>
+  </div>
+  <div class="utility-actions">
+    <button type="button" id="btnLockAdmin" class="btn-dark btn-sm" onclick="handleAdminButtonClick()">🔒 Admin / Edit Prices</button>
+    <button type="button" id="btnExitAdmin" class="btn-crimson btn-sm" style="display:none;" onclick="exitAdminMode()">← Back to Customer Form</button>
+  </div>
+</div>
+
+<!-- Branded E-TOUR Hero Header -->
+<header class="etour-hero">
+  <div id="skylineContainer"></div>
+
+  <div class="hero-overlay-wrap">
+    <div class="hero-brand-cluster">
+      <div class="logo-circle-box" id="emblemContainer"></div>
+      <div class="hero-titles">
+        <h1 id="heroTitleDisplay"><span class="brand-e">E-</span><span class="brand-tur">TOUR</span> Singapore Attraction E-Tickets</h1>
+        <div class="hero-contact-strip">
+          <span class="badge-wa" id="heroWhatsappDisplay">📲 WhatsApp Mahesh: +65 91820918 (Strictly No Calls)</span>
+          <span class="badge-email" id="heroEmailDisplay">✉️ e.tour.sg@gmail.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-date-pill" id="heroDateBadge">Prices Updated Dec 2026</div>
+  </div>
+</header>
+
+<!-- =========================================================
+     VIEW 1: CUSTOMER ORDER FORM
+     ========================================================= -->
+<main id="customerView" class="customer-layout">
+  <div>
+    <!-- Search & Category Pills -->
+    <div class="filter-card">
+      <input type="text" id="custSearchInput" placeholder="🔍 Search attractions, hours, child age, or ticket type (e.g., Universal, Oceanarium, Zoo, Sentosa, Luge, Express)..." oninput="renderCustomerCatalog()">
+      <div class="cat-pills" id="custCatPills"></div>
+    </div>
+
+    <!-- Categorized Attraction Cards -->
+    <div id="catalogContainer"></div>
+  </div>
+
+  <!-- Sticky Order Summary Cart -->
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h2>🧾 Your E-Ticket Order</h2>
+      <span class="cart-badge" id="cartTicketCount">0 Tickets</span>
+    </div>
+    <div class="cart-body">
+      <div class="cust-inputs">
+        <div>
+          <label>Customer Name (Optional)</label>
+          <input type="text" id="custName" placeholder="Your name">
+        </div>
+        <div>
+          <label>Preferred Visit Date(s) / Time Slot</label>
+          <input type="text" id="custDates" placeholder="e.g., 20 Dec 2026 (USS), 21 Dec (Zoo)">
+        </div>
+        <div>
+          <label>Special Notes / Email for E-Tickets</label>
+          <input type="text" id="custNotes" placeholder="e.g., Send tickets to name@email.com">
+        </div>
+      </div>
+
+      <div class="cart-scroll" id="cartItemsList">
+        <div class="cart-empty">
+          No tickets selected yet.<br>Tap <strong>+</strong> next to any attraction to build your order.
+        </div>
+      </div>
+
+      <div class="grand-total-box">
+        <span>Estimated Total (SGD)</span>
+        <span class="grand-total-num" id="cartGrandTotal">$0</span>
+      </div>
+
+      <div class="terms-callout" id="cartNoticeDisplay">
+        <strong>Processing &amp; Delivery:</strong> 30 mins to 2 hrs for same-day orders (confirm urgency before paying). Future open-dated tickets sent within 1 day; early-paid fixed-date tickets sent before 1:00 AM the night prior.
+      </div>
+
+      <div class="cart-btn-stack">
+        <button type="button" class="btn-whatsapp" id="btnSendWhatsapp" onclick="sendOrderToWhatsapp()">
+          💬 Send Order via WhatsApp to Mahesh (+65 91820918)
+        </button>
+        <div class="cart-btn-row">
+          <button type="button" class="btn-outline" onclick="copyOrderSummary()">📋 Copy Order Summary</button>
+          <button type="button" class="btn-danger" onclick="clearCart()">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Footer -->
+<footer id="siteFooter" class="site-footer">
+  <div class="footer-card">
+    <div>
+      <strong>E-TOUR Singapore</strong> • WhatsApp <strong id="footerContact">Mahesh +65 91820918</strong> (<span id="footerPolicy">Strictly No Calls</span>) • Email: <strong id="footerEmail">e.tour.sg@gmail.com</strong><br>
+      <span id="footerTermsText">Indicative attraction hours &amp; durations are subject to changes by attraction. Processing time: 30 mins to 2 hrs for same-day orders. Malaysia, Hong Kong &amp; Dubai attractions available on request.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Floating Cart Bar -->
+<div id="mobileCartBar" class="mobile-cart-bar">
+  <div>
+    <div style="font-size:14px; color:#cbd5e1;" id="mobTicketCount">0 tickets selected</div>
+    <div style="font-size:21px; font-weight:900; color:#fde047;" id="mobGrandTotal">Total: $0</div>
+  </div>
+  <button type="button" class="btn-whatsapp btn-sm" style="padding:10px 15px; font-size:15.5px;" onclick="scrollToCart()">
+    View Order &amp; Send ↑
+  </button>
+</div>
+
+<!-- =========================================================
+     VIEW 2: PIN-PROTECTED ADMIN PRICE MANAGER
+     ========================================================= -->
+<section id="adminView" class="admin-panel">
+  <!-- Export, Branding & Settings Card -->
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <h2>1. E-TOUR Branding, Logos &amp; Export Tools</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn-amber" onclick="openParserModal()">📋 Paste &amp; Auto-Parse Supplier List</button>
+        <button type="button" class="btn-teal" onclick="downloadStandaloneHtml()">💾 Download Updated Customer Form (index.html)</button>
+        <button type="button" class="btn-whatsapp btn-sm" style="padding:8px 13px; font-size:13px;" onclick="downloadPngFlyer()">🖼️ Download PNG Flyer</button>
+        <button type="button" class="btn-outline" onclick="copyWhatsappPriceList()">💬 Copy WhatsApp Price List</button>
+      </div>
+    </div>
+    <div class="admin-card-body">
+      <div class="grid-4">
+        <div class="field">
+          <label>Header Title</label>
+          <input type="text" id="admTitle" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Date / Price Badge</label>
+          <input type="text" id="admDateBadge" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Contact Name</label>
+          <input type="text" id="admContactName" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>WhatsApp Digits (e.g. 6591820918)</label>
+          <input type="text" id="admWaDigits" oninput="syncConfigFromAdmin()">
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:10px;">
+        <div class="field">
+          <label>Display Phone Number</label>
+          <input type="text" id="admDisplayPhone" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Call Policy</label>
+          <input type="text" id="admPolicy" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="text" id="admEmail" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Admin Lock PIN (4+ digits)</label>
+          <input type="text" id="admPin" oninput="syncConfigFromAdmin()">
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:10px;">
+        <div class="field" style="grid-column: span 2;">
+          <label>Booking &amp; Processing Notice</label>
+          <input type="text" id="admNotice" oninput="syncConfigFromAdmin()">
+        </div>
+        <div class="field">
+          <label>Embed Skyline Banner (FB page.JPG)</label>
+          <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'skylineDataUrl')">
+        </div>
+        <div class="field">
+          <label>Embed Circular Logo (WAPP.PNG)</label>
+          <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'emblemDataUrl')">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Price Adjuster & Inline Table -->
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <h2>2. Manage Attractions, Schedule Info &amp; Prices (<span id="admCountBadge">0</span> items)</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn-outline btn-sm" onclick="admAddNewAttraction()">➕ Add Attraction</button>
+        <button type="button" class="btn-teal btn-sm" onclick="admSortAllTiersAscending()">⇅ Sort Tiers Ascending ($)</button>
+        <button type="button" class="btn-danger btn-sm" onclick="admResetBaseline()">↺ Reset to Dec 2026 Default</button>
+      </div>
+    </div>
+    <div class="admin-card-body">
+      <div class="bulk-bar">
+        <strong>⚡ Bulk Adjust Prices:</strong>
+        <select id="admBulkScope" style="width:auto; min-width:190px; padding:5px 8px;">
+          <option value="FILTERED">Currently Filtered Items</option>
+          <option value="ALL">All Items in Catalog</option>
+        </select>
+        <button type="button" class="btn-outline btn-sm" onclick="bulkAdjustPrices(-2)">-$2</button>
+        <button type="button" class="btn-outline btn-sm" onclick="bulkAdjustPrices(-1)">-$1</button>
+        <button type="button" class="btn-teal btn-sm" onclick="bulkAdjustPrices(1)">+$1</button>
+        <button type="button" class="btn-teal btn-sm" onclick="bulkAdjustPrices(2)">+$2</button>
+        <button type="button" class="btn-teal btn-sm" onclick="bulkAdjustPrices(3)">+$3</button>
+        <div style="display:inline-flex; gap:4px; align-items:center;">
+          <input type="number" id="admCustomDelta" value="2" style="width:68px; padding:5px 7px; text-align:center; font-weight:800;">
+          <button type="button" class="btn-amber btn-sm" onclick="applyCustomDelta()">Apply Custom $</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <input type="text" id="admSearchInput" style="flex:1; min-width:200px;" placeholder="🔍 Filter attractions, hours, child age, or terms..." oninput="renderAdminTable()">
+        <select id="admCatFilter" style="width:auto; min-width:220px;" onchange="renderAdminTable()">
+          <option value="ALL">All Categories</option>
+        </select>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:15%;">Category</th>
+              <th style="width:20%;">Attraction / Package</th>
+              <th style="width:21%;">Terms &amp; Schedule (Hours / Last Entry / Duration / Child Age)</th>
+              <th style="width:36%;">Ticket Tiers &amp; Prices (SGD)</th>
+              <th style="width:8%; text-align:center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIN Unlock Modal -->
+<div id="pinModal" class="modal-backdrop">
+  <div class="modal-box pin-box">
+    <div class="modal-head">
+      <h3>🔒 Admin Price Manager Login</h3>
+      <button type="button" class="btn-dark btn-sm" onclick="closePinModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; color:#334155; font-size:14px;">
+        Enter your Admin PIN to edit prices, parse supplier updates, or export flyers.<br>
+        <small style="color:#64748b;">(Default initial PIN: <strong>1234</strong> — you can change this inside Admin settings)</small>
+      </p>
+      <div class="field">
+        <label>Admin PIN</label>
+        <input type="password" id="pinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+      </div>
+      <div id="pinErrorMsg" style="color:#b91c1c; font-size:13px; font-weight:700; margin-top:6px; display:none;">
+        Incorrect PIN. Please try again.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="closePinModal()">Cancel</button>
+      <button type="button" class="btn-teal" onclick="verifyAdminPin()">Unlock Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- Supplier WhatsApp Parser Modal -->
+<div id="parserModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📋 Paste &amp; Auto-Parse Supplier WhatsApp List</h3>
+      <button type="button" class="btn-dark btn-sm" onclick="closeParserModal()">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; color:#334155;">
+        Paste your supplier's raw WhatsApp price message below. The parser detects categories, attractions, terms, and prices (<code>$66</code> or <code>66$</code>), automatically adds your markup, and updates the E-TOUR order form.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div class="field">
+          <label>Markup to Add ($ SGD)</label>
+          <input type="number" id="parseMarkup" value="2" step="1">
+        </div>
+        <div class="field">
+          <label>Import Mode</label>
+          <select id="parseMode">
+            <option value="replace">Replace current catalog</option>
+            <option value="append">Append to current catalog</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Raw Supplier WhatsApp Message</label>
+        <textarea id="rawSupplierInput" rows="11" placeholder="Paste raw supplier price text here..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="closeParserModal()">Cancel</button>
+      <button type="button" class="btn-amber" onclick="runSupplierParser()">⚡ Parse &amp; Update Catalog</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+/**
+ * INLINE SVG FALLBACKS FOR E-TOUR LOGOS
+ */
+const SVG_SKYLINE_FALLBACK = `
+<svg viewBox="0 0 1200 185" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" style="display:block; max-height:175px;">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="50%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="162" fill="url(#skyGrad)"/>
+  <path d="M520 130 Q560 95 620 105 Q670 65 740 85 Q800 55 870 82 Q930 70 980 100 L1080 130 Z" fill="#cbe8fa" opacity="0.7"/>
+  <g fill="#475569">
+    <rect x="115" y="72" width="10" height="90"/>
+    <polygon points="103,60 137,60 131,73 109,73"/>
+    <rect x="110" y="52" width="20" height="8" rx="2"/>
+    <rect x="118" y="38" width="4" height="14"/>
+  </g>
+  <g fill="#64748b">
+    <rect x="155" y="122" width="88" height="40"/>
+    <polygon points="150,122 199,102 248,122"/>
+    <circle cx="199" cy="96" r="14"/>
+    <rect x="197" y="76" width="4" height="8"/>
+  </g>
+  <path d="M275 162 A42 36 0 0 1 359 162 Z" fill="#0f766e"/>
+  <path d="M352 162 A38 32 0 0 1 428 162 Z" fill="#115e59"/>
+  <g stroke="#1e3a8a" stroke-width="2.5" fill="none">
+    <path d="M475 162 L475 118 M455 118 Q475 128 495 118 M450 112 Q475 124 500 112"/>
+    <path d="M525 162 L525 106 M500 106 Q525 118 550 106 M495 99 Q525 114 555 99"/>
+    <path d="M575 162 L575 120 M556 120 Q575 129 594 120"/>
+  </g>
+  <g stroke="#475569" fill="none">
+    <circle cx="655" cy="92" r="46" stroke-width="3"/>
+    <circle cx="655" cy="92" r="38" stroke-width="1.5"/>
+    <line x1="655" y1="46" x2="655" y2="138" stroke-width="1.2"/>
+    <line x1="609" y1="92" x2="701" y2="92" stroke-width="1.2"/>
+    <line x1="622" y1="59" x2="688" y2="125" stroke-width="1.2"/>
+    <line x1="688" y1="59" x2="622" y2="125" stroke-width="1.2"/>
+    <line x1="655" y1="92" x2="635" y2="162" stroke-width="3.5"/>
+    <line x1="655" y1="92" x2="675" y2="162" stroke-width="3.5"/>
+  </g>
+  <g fill="#64748b">
+    <polygon points="700,162 710,92 728,92 723,162"/>
+    <polygon points="742,162 750,92 768,92 764,162"/>
+    <polygon points="784,162 790,92 808,92 805,162"/>
+    <path d="M685 86 L832 86 L822 95 L690 95 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  </g>
+  <rect x="862" y="54" width="34" height="108" fill="#334155"/>
+  <rect x="910" y="34" width="32" height="128" fill="#475569"/>
+  <rect x="956" y="68" width="34" height="94" rx="8" fill="#0f766e"/>
+  <polygon points="1004,58 1044,66 1044,162 1004,162" fill="#78716c"/>
+  <rect x="1062" y="42" width="38" height="120" fill="#0284c7"/>
+  <path d="M888 122 C898 118, 906 128, 904 142 L910 162 L882 162 L886 138 Z" fill="#d97706"/>
+  <path d="M902 126 Q924 128 934 162" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+  <path d="M936 162 Q985 122 1034 162 M975 162 Q1025 122 1074 162" stroke="#ffffff" stroke-width="4" fill="none"/>
+  <rect y="162" width="1200" height="23" fill="url(#seaGrad)"/>
+</svg>`;
+
+const SVG_EMBLEM_FALLBACK = `
+<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#b91c1c" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="15" y="67" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="21" fill="#b91c1c">E-</text>
+  <circle cx="52" cy="60" r="11" fill="#0284c7"/>
+  <path d="M46 54 Q52 51 56 56 Q59 61 53 66 Q48 67 45 61 Z" fill="#22c55e"/>
+  <text x="65" y="67" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="21" fill="#0f172a">UR</text>
+</svg>`;
+
+/**
+ * COMPLETE PRE-LOADED E-TOUR CATALOG
+ * Enriched with Opening Hours, Closing Hours, Last Entry, Ticket Type, Recommended Duration, and Child Age from your attraction reference sheet.
+ */
+const DEFAULT_DATA = {
+  config: {
+    title: "E-TOUR Singapore Attraction E-Tickets",
+    dateBadge: "Prices Updated Dec 2026",
+    contactName: "Mahesh",
+    whatsappDigits: "6591820918",
+    displayPhone: "+65 91820918",
+    policy: "Strictly No Calls",
+    email: "e.tour.sg@gmail.com",
+    adminPin: "1234",
+    notice: "Indicative hours & durations are subject to change by attraction. Processing time: 30 mins to 2 hours for same-day orders (please check before paying if urgent). Future open-dated tickets sent within 1 day; early-paid fixed-date tickets sent before 1:00 AM on the night prior.",
+    skylineDataUrl: "",
+    emblemDataUrl: ""
+  },
+  items: [
+    // 1. Resorts World Sentosa & Dolphin Island
+    {
+      id: "rws-1",
+      category: "Resorts World & Dolphin",
+      name: "Universal + Oceanarium Combo",
+      terms: "7 days valid — can visit both parks same day or different day",
+      hours: "10:00 – 19:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "8 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 112 },
+        { key: "child", label: "Child (4–12y)", price: 105 }
+      ]
+    },
+    {
+      id: "rws-2",
+      category: "Resorts World & Dolphin",
+      name: "Universal Studios Singapore (Weekday 48h Advance)",
+      terms: "Fixed date; weekday tickets if ordered at least 48 hrs before",
+      hours: "10:00 – 19:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "8 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 70 },
+        { key: "child", label: "Child (4–12y)", price: 70 }
+      ]
+    },
+    {
+      id: "rws-3",
+      category: "Resorts World & Dolphin",
+      name: "Universal Studios Singapore (Standard Fixed Date)",
+      terms: "Fixed date; standard rate",
+      hours: "10:00 – 19:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "8 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 72 },
+        { key: "child", label: "Child (4–12y)", price: 72 }
+      ]
+    },
+    {
+      id: "rws-express",
+      category: "Resorts World & Dolphin",
+      name: "Add-on: Universal Studios Express Pass",
+      terms: "Price fluctuates based on the crowd — Request for the quote (valid with USS admission ticket)",
+      hours: "10:00 – 19:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "8 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "express", label: "Express Pass (Request Quote)", price: 0 }
+      ]
+    },
+    {
+      id: "rws-4",
+      category: "Resorts World & Dolphin",
+      name: "Singapore Oceanarium (earlier Sea Aquarium)",
+      terms: "Peak / Fixed date (Closed 5, 15 & 16 Dec); redeem tickets at counter before entry",
+      hours: "10:00 – 19:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "8 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 44 },
+        { key: "childSenior", label: "Child (4–12y) & Senior", price: 35 }
+      ]
+    },
+    {
+      id: "rws-5",
+      category: "Resorts World & Dolphin",
+      name: "Adventure Cove Waterpark",
+      terms: "Fixed date; redeem tickets at counter before entry",
+      hours: "10:00 – 18:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 29 },
+        { key: "child", label: "Child (4–12y)", price: 25 }
+      ]
+    },
+    {
+      id: "rws-6",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Exploration + Oceanarium",
+      terms: "Interact with dolphins from outside pool; compulsory Oceanarium ticket included",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 102 },
+        { key: "child", label: "Child (4–12y)", price: 94 }
+      ]
+    },
+    {
+      id: "rws-7",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Exploration + Cove Waterpark",
+      terms: "Interact with dolphins from outside pool; compulsory Adventure Cove ticket included",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 91 },
+        { key: "child", label: "Child (4–12y)", price: 86 }
+      ]
+    },
+    {
+      id: "rws-8",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Immersion + Oceanarium",
+      terms: "Interact with dolphins inside pool (no swimming required); Oceanarium ticket included",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 154 },
+        { key: "child", label: "Child (4–12y)", price: 146 }
+      ]
+    },
+    {
+      id: "rws-9",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Immersion + Cove Waterpark",
+      terms: "Interact with dolphins inside pool (no swimming required); Adventure Cove ticket included",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 151 },
+        { key: "child", label: "Child (4–12y)", price: 146 }
+      ]
+    },
+    {
+      id: "rws-10",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Observer + Oceanarium",
+      terms: "View dolphin show (for guests accompanying Exploration or Immersion)",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 72 },
+        { key: "child", label: "Child (4–12y)", price: 65 }
+      ]
+    },
+    {
+      id: "rws-11",
+      category: "Resorts World & Dolphin",
+      name: "Dolphin Observer + Cove Waterpark",
+      terms: "View dolphin show (for guests accompanying Exploration or Immersion)",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 59 },
+        { key: "child", label: "Child (4–12y)", price: 55 }
+      ]
+    },
+
+    // 2. Museums, Gardens & City
+    {
+      id: "mgc-1",
+      category: "Museums, Gardens & City",
+      name: "Harry Potter: Visions of Magic (Regular)",
+      terms: "Open tickets (valid regular dates)",
+      hours: "11:00 – 22:00",
+      lastEntry: "20:00",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 52 },
+        { key: "child", label: "Child (4–12y)", price: 44 }
+      ]
+    },
+    {
+      id: "mgc-2",
+      category: "Museums, Gardens & City",
+      name: "Harry Potter: Visions of Magic (18–31 Dec Superpeak)",
+      terms: "Open tickets (18–31 Dec Superpeak dates)",
+      hours: "11:00 – 22:00",
+      lastEntry: "20:00",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 57 },
+        { key: "child", label: "Child (4–12y)", price: 48 }
+      ]
+    },
+    {
+      id: "mgc-3",
+      category: "Museums, Gardens & City",
+      name: "Museum of Ice Cream",
+      terms: "Fixed date & time (includes $4 booking fee); Regular needs 1-day advance booking; VIP same-day OK (reg. $81 post-promo)",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "3 hrs",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "reg", label: "Regular (1-day adv.)", price: 42 },
+        { key: "prem", label: "Premium", price: 54 },
+        { key: "vip", label: "VIP Promo", price: 51 }
+      ]
+    },
+    {
+      id: "mgc-4",
+      category: "Museums, Gardens & City",
+      name: "Singapore Flyer + Time Capsule",
+      terms: "Open Date / Fixed Date",
+      hours: "10:00 – 22:00",
+      lastEntry: "21:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 44 },
+        { key: "child", label: "Child (3–12y)", price: 28 }
+      ]
+    },
+    {
+      id: "mgc-5",
+      category: "Museums, Gardens & City",
+      name: "MBS SkyPark Observation Deck (10:00 AM – 3:45 PM)",
+      terms: "Fixed date & time (every 15 mins one slot available)",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 35 },
+        { key: "childSenior", label: "Child (2–12y) & Senior", price: 31 }
+      ]
+    },
+    {
+      id: "mgc-6",
+      category: "Museums, Gardens & City",
+      name: "MBS SkyPark Observation Deck (5:00 PM – 9:00 PM Peak)",
+      terms: "Peak Fixed date & time (every 15 mins one slot available)",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 38 },
+        { key: "childSenior", label: "Child (2–12y) & Senior", price: 34 }
+      ]
+    },
+    {
+      id: "mgc-7",
+      category: "Museums, Gardens & City",
+      name: "ArtScience Museum – Future World Only (Mon–Thu)",
+      terms: "Fixed date & time; valid Monday to Thursday",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 28 },
+        { key: "child", label: "Child (2–12y)", price: 24 }
+      ]
+    },
+    {
+      id: "mgc-8",
+      category: "Museums, Gardens & City",
+      name: "ArtScience Museum – Future World Only (Fri–Sun)",
+      terms: "Fixed date & time; valid Friday to Sunday",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 31 },
+        { key: "child", label: "Child (2–12y)", price: 27 }
+      ]
+    },
+    {
+      id: "mgc-9",
+      category: "Museums, Gardens & City",
+      name: "National Orchid Gardens",
+      terms: "Standard entry (Child enters free)",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "",
+      childAge: "",
+      tiers: [
+        { key: "adult", label: "Adult", price: 12 },
+        { key: "child", label: "Child (Free)", price: 0, free: true }
+      ]
+    },
+    {
+      id: "mgc-10",
+      category: "Museums, Gardens & City",
+      name: "Gardens by the Bay — Option 1",
+      terms: "Flower Dome + Cloud Forest w/ Jurassic World (same-day use)",
+      hours: "09:00 – 21:00",
+      lastEntry: "20:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 30 },
+        { key: "child", label: "Child (3–12y)", price: 23 }
+      ]
+    },
+    {
+      id: "mgc-11",
+      category: "Museums, Gardens & City",
+      name: "Gardens by the Bay — Option 2",
+      terms: "Option 1 + Floral Fantasy (Disney / My Little Pony; same day)",
+      hours: "09:00 – 21:00",
+      lastEntry: "20:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 43 },
+        { key: "child", label: "Child (3–12y)", price: 32 }
+      ]
+    },
+    {
+      id: "mgc-12",
+      category: "Museums, Gardens & City",
+      name: "Gardens by the Bay — Option 3 (Floral Fantasy)",
+      terms: "Floral Fantasy (My Little Pony / Disney Theme) only",
+      hours: "10:00 – 19:00",
+      lastEntry: "18:30",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 16 },
+        { key: "child", label: "Child (3–12y)", price: 12 }
+      ]
+    },
+    {
+      id: "mgc-13",
+      category: "Museums, Gardens & City",
+      name: "Gardens by the Bay — Option 4",
+      terms: "Option 1 + Supertree Observatory (Supertree compulsory before 4 PM; same day)",
+      hours: "09:00 – 21:00",
+      lastEntry: "20:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 44 },
+        { key: "child", label: "Child (3–12y)", price: 34 }
+      ]
+    },
+    {
+      id: "mgc-14",
+      category: "Museums, Gardens & City",
+      name: "Gardens by the Bay — Option 5",
+      terms: "Option 2 + Supertree Observatory (Supertree compulsory before 4 PM; same day)",
+      hours: "09:00 – 21:00",
+      lastEntry: "20:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 55 },
+        { key: "child", label: "Child (3–12y)", price: 42 }
+      ]
+    },
+    {
+      id: "mgc-15",
+      category: "Museums, Gardens & City",
+      name: "Christmas Wonderland (Off-Peak: 27 Nov–3 Dec, 7–10 Dec)",
+      terms: "Slots: 6:30, 7:30, 8:30, 9:30 PM (+$1/adult for same-day booking)",
+      hours: "18:30 – 23:00",
+      lastEntry: "21:30",
+      ticketType: "Fixed Date & Time",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 13 },
+        { key: "child", label: "Child (3–12y)", price: 10 }
+      ]
+    },
+    {
+      id: "mgc-16",
+      category: "Museums, Gardens & City",
+      name: "Christmas Wonderland (Peak: 4–6 Dec, 11–13 Dec, 18–27 Dec)",
+      terms: "Slots: 6:30, 7:30, 8:30, 9:30 PM (+$1/adult for same-day booking)",
+      hours: "18:30 – 23:00",
+      lastEntry: "21:30",
+      ticketType: "Fixed Date & Time",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 17 },
+        { key: "child", label: "Child (3–12y)", price: 10 }
+      ]
+    },
+    {
+      id: "mgc-17",
+      category: "Museums, Gardens & City",
+      name: "Christmas Wonderland (Mid-Peak: 14–17 Dec, 28 Dec–3 Jan)",
+      terms: "Slots: 6:30, 7:30, 8:30, 9:30 PM (+$1/adult for same-day booking)",
+      hours: "18:30 – 23:00",
+      lastEntry: "21:30",
+      ticketType: "Fixed Date & Time",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 15 },
+        { key: "child", label: "Child (3–12y)", price: 10 }
+      ]
+    },
+    {
+      id: "mgc-18",
+      category: "Museums, Gardens & City",
+      name: "Singapore River Cruise",
+      terms: "Boarding at Clarke Quay Jetty beside Hooters restaurant",
+      hours: "11:00 – 22:00",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 27 },
+        { key: "child", label: "Child (3–12y)", price: 19 }
+      ]
+    },
+    {
+      id: "mgc-19",
+      category: "Museums, Gardens & City",
+      name: "WaterB Cruise",
+      terms: "Boarding at Marina Bay near ArtScience Museum",
+      hours: "11:00 – 22:00",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 27 },
+        { key: "child", label: "Child (3–12y)", price: 19 }
+      ]
+    },
+    {
+      id: "mgc-20",
+      category: "Museums, Gardens & City",
+      name: "Slingshot Singapore — GX5 Extreme Swing",
+      terms: "Clarke Quay; Fixed date; Child 12–17 yrs",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "",
+      childAge: "12–17 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 41 },
+        { key: "child", label: "Child (12–17y)", price: 33 }
+      ]
+    },
+    {
+      id: "mgc-21",
+      category: "Museums, Gardens & City",
+      name: "Slingshot Singapore — Slingshot Ride",
+      terms: "Clarke Quay; Fixed date; Child 12–17 yrs",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "",
+      childAge: "12–17 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 41 },
+        { key: "child", label: "Child (12–17y)", price: 33 }
+      ]
+    },
+
+    // 3. Mandai Wildlife & Waterparks
+    {
+      id: "mnd-1",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Mandai Bird Paradise",
+      terms: "Fixed date / Open Date",
+      hours: "09:00 – 18:00",
+      lastEntry: "17:00",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 38 },
+        { key: "child", label: "Child (3–12y)", price: 29 }
+      ]
+    },
+    {
+      id: "mnd-2",
+      category: "Mandai Wildlife & Waterparks",
+      name: "River Wonders without Amazon River Quest",
+      terms: "Fixed date / Open Date",
+      hours: "10:00 – 19:00",
+      lastEntry: "18:00",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 38 },
+        { key: "child", label: "Child (3–12y)", price: 30 },
+        { key: "bundle", label: "1 Adult + 1 Child Bundle", price: 60 }
+      ]
+    },
+    {
+      id: "mnd-3",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Singapore Zoo with Tram",
+      terms: "Fixed date / Open Date",
+      hours: "08:30 – 18:00",
+      lastEntry: "17:00",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 41 },
+        { key: "child", label: "Child (3–12y)", price: 30 },
+        { key: "bundle", label: "1 Adult + 1 Child Bundle", price: 62 }
+      ]
+    },
+    {
+      id: "mnd-4",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Night Safari with Tram",
+      terms: "Fixed date / Time (Hourly fixed slots)",
+      hours: "19:15 – 23:45",
+      lastEntry: "Hourly Fixed",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 47 },
+        { key: "child", label: "Child (3–12y)", price: 36 },
+        { key: "bundle", label: "1 Adult + 1 Child Bundle", price: 72 }
+      ]
+    },
+    {
+      id: "mnd-5",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Rainforest Wild Asia",
+      terms: "Fixed date / Time",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 37 },
+        { key: "child", label: "Child (3–12y)", price: 31 }
+      ]
+    },
+    {
+      id: "mnd-6",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Exploria @ Mandai",
+      terms: "Standard entry",
+      hours: "08:30 – 19:00",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 32 },
+        { key: "child", label: "Child (3–12y)", price: 26 }
+      ]
+    },
+    {
+      id: "mnd-7",
+      category: "Mandai Wildlife & Waterparks",
+      name: "4-Park Night Safari Combo",
+      terms: "1-day advance booking; choose any 4 of Singapore Zoo, Bird Paradise, Rainforest Wild, River Wonders, Exploria & Night Safari",
+      hours: "08:30 – 23:45",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "8 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 127 },
+        { key: "child", label: "Child (3–12y)", price: 97 }
+      ]
+    },
+    {
+      id: "mnd-8",
+      category: "Mandai Wildlife & Waterparks",
+      name: "4-Park Combo 2",
+      terms: "1-day advance booking; Zoo + Bird Paradise + Rainforest Wild + River Wonders (+$10 Exploria add-on)",
+      hours: "08:30 – 19:00",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "8 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 117 },
+        { key: "child", label: "Child (3–12y)", price: 92 },
+        { key: "exploriaAdd", label: "Add Exploria Add-on", price: 10 }
+      ]
+    },
+    {
+      id: "mnd-9",
+      category: "Mandai Wildlife & Waterparks",
+      name: "6-Park Single Day Combo",
+      terms: "All 6 parks used same day (Zoo, Bird Paradise, Rainforest Wild, River Wonders, Night Safari, Exploria); same-day booking OK",
+      hours: "08:30 – 23:45",
+      lastEntry: "23:00",
+      ticketType: "Open Date",
+      duration: "8 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 115 },
+        { key: "child", label: "Child (3–12y)", price: 97 }
+      ]
+    },
+    {
+      id: "mnd-10",
+      category: "Mandai Wildlife & Waterparks",
+      name: "6-Park Destination Pass (5-Day Combo)",
+      terms: "1-day advance booking; all 6 Mandai parks valid over 5 days",
+      hours: "08:30 – 19:00",
+      lastEntry: "23:00",
+      ticketType: "Open Date",
+      duration: "8 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 146 },
+        { key: "child", label: "Child (3–12y)", price: 117 }
+      ]
+    },
+    {
+      id: "mnd-11",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Curiosity Cove @ Mandai",
+      terms: "2-hour session",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date & Time",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "pair", label: "1 Adult + 1 Child", price: 37 },
+        { key: "addAdult", label: "Additional Adult", price: 18 }
+      ]
+    },
+    {
+      id: "mnd-12",
+      category: "Mandai Wildlife & Waterparks",
+      name: "Wild Wild Wet",
+      terms: "Fixed date; closed Tuesdays; no same-day booking; valid till Jan 3",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 35 },
+        { key: "child", label: "Child (3–12y)", price: 27 }
+      ]
+    },
+
+    // 4. Sentosa Island
+    {
+      id: "sen-1",
+      category: "Sentosa Island",
+      name: "Cable Car SkyPass (Round Trip)",
+      terms: "Mount Faber & Sentosa lines — 1-time round trip",
+      hours: "08:45 – 22:00",
+      lastEntry: "21:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 27 },
+        { key: "child", label: "Child (4–12y)", price: 24 }
+      ]
+    },
+    {
+      id: "sen-2",
+      category: "Sentosa Island",
+      name: "Cable Car Premium SkyOrb (Glass Bottom)",
+      terms: "Mount Faber & Sentosa lines — 1-time round trip on Mt Faber line",
+      hours: "08:45 – 22:00",
+      lastEntry: "21:30",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 34 },
+        { key: "child", label: "Child (4–12y)", price: 30 }
+      ]
+    },
+    {
+      id: "sen-3",
+      category: "Sentosa Island",
+      name: "Wings of Time (WOT)",
+      terms: "Sentosa evening outdoor night show",
+      hours: "Fixed Date & Time",
+      lastEntry: "15 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "show730", label: "7:30 PM Show", price: 17 },
+        { key: "show830", label: "8:30 PM Show", price: 16 }
+      ]
+    },
+    {
+      id: "sen-4",
+      category: "Sentosa Island",
+      name: "Cable Car + Wings of Time",
+      terms: "Same-day combo (Mount Faber & Sentosa lines)",
+      hours: "08:45 – 22:00",
+      lastEntry: "15 mins before show",
+      ticketType: "Fixed Date & Time",
+      duration: "3 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 39 },
+        { key: "child", label: "Child (4–12y)", price: 36 }
+      ]
+    },
+    {
+      id: "sen-combo-ccmtwot",
+      category: "Sentosa Island",
+      name: "Sentosa Combo (Cable Car + Madame Tussauds + Wings of Time)",
+      terms: "Combo (CC + MT + WOT) — check availability & promo rate",
+      hours: "12:00 – 21:00",
+      lastEntry: "15 mins before show",
+      ticketType: "Fixed Date & Time",
+      duration: "4 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "comboPax", label: "Combo Package (Check Rate)", price: 0 }
+      ]
+    },
+    {
+      id: "sen-5",
+      category: "Sentosa Island",
+      name: "SkyHelix Sentosa",
+      terms: "Standard ticket",
+      hours: "10:00 – 21:30",
+      lastEntry: "21:15",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "pax", label: "Per Person (Child 4–12y)", price: 15 }
+      ]
+    },
+    {
+      id: "sen-6",
+      category: "Sentosa Island",
+      name: "SkyLine Luge & SkyRide E-Ticket (3 Rides)",
+      terms: "Peak (11:00–18:00) / Off-Peak (10:00–18:00); Fixed Date/Time; 3 Luge + 3 SkyRide",
+      hours: "10:00 – 18:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "1–2 hrs",
+      childAge: "Above 6 yrs",
+      tiers: [
+        { key: "slot1", label: "10 AM – 12 PM (Off-Peak)", price: 35 },
+        { key: "slot2", label: "1 PM – 3 PM (Peak)", price: 37 },
+        { key: "slot3", label: "4 PM – 6 PM (Peak)", price: 41 }
+      ]
+    },
+    {
+      id: "sen-7",
+      category: "Sentosa Island",
+      name: "4D AdventureLand (Sentosa)",
+      terms: "Choose 1 ride, 2 rides, or 4-in-1 combo",
+      hours: "10:00 – 17:00",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "3 hrs",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "ride1", label: "Any 1 Ride", price: 16 },
+        { key: "ride2", label: "Any 2 Rides", price: 24 },
+        { key: "allAdult", label: "4-in-1 Combo Adult", price: 37 },
+        { key: "allChild", label: "4-in-1 Combo Child (4–12y)", price: 34 }
+      ]
+    },
+    {
+      id: "sen-8",
+      category: "Sentosa Island",
+      name: "HyperDrive @ Palawan Sentosa",
+      terms: "Slot subject to availability at counter; min 9 yrs",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "",
+      childAge: "Min 9 yrs",
+      tiers: [
+        { key: "srKart", label: "Senior Kart (140cm+)", price: 38 },
+        { key: "jrKart", label: "Junior Kart (130cm+)", price: 34 }
+      ]
+    },
+    {
+      id: "sen-9",
+      category: "Sentosa Island",
+      name: "Mega Adventure Park @ Sentosa (MegaZip)",
+      terms: "Zipline, free-fall jump & high ropes courses",
+      hours: "10:00 – 18:00",
+      lastEntry: "17:00",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "megazip", label: "MegaZip", price: 57 },
+        { key: "tandem", label: "MegaZip Tandem", price: 71 },
+        { key: "megajump", label: "MegaJump", price: 27 },
+        { key: "megaclimb", label: "MegaClimb (1 Level)", price: 42 }
+      ]
+    },
+    {
+      id: "sen-10",
+      category: "Sentosa Island",
+      name: "Sentosa Island Bus Tour",
+      terms: "Guided island bus tour",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date & Time",
+      duration: "",
+      childAge: "4–12 yrs",
+      tiers: [
+        { key: "pax", label: "Per Person", price: 20 }
+      ]
+    },
+    {
+      id: "sen-11",
+      category: "Sentosa Island",
+      name: "HydroDash @ Sentosa",
+      terms: "1-hour floating aqua park session",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "5+ yrs",
+      tiers: [
+        { key: "pax", label: "Per Person", price: 25 }
+      ]
+    },
+    {
+      id: "sen-12",
+      category: "Sentosa Island",
+      name: "Madame Tussauds 4-in-1 (Entry Before 1 PM Only)",
+      terms: "+ Images of SG, Ultimate Film Star Experience & Spirit Boat Ride (enter before 1 PM)",
+      hours: "12:00 – 19:00",
+      lastEntry: "18:00",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "pax", label: "Per Person (Child 3–12y)", price: 20 }
+      ]
+    },
+    {
+      id: "sen-13",
+      category: "Sentosa Island",
+      name: "Madame Tussauds 6-in-1 (With Digiphoto + Snacks)",
+      terms: "4-in-1 + Jumanji 4D + DigiPhoto + Snacks; Fixed date",
+      hours: "12:00 – 19:00",
+      lastEntry: "18:00",
+      ticketType: "Open Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 32 },
+        { key: "child", label: "Child (3–12y)", price: 28 }
+      ]
+    },
+    {
+      id: "sen-14",
+      category: "Sentosa Island",
+      name: "Albatross Speedboat Adventure @ Sentosa Cove",
+      terms: "Unlimited rides (all ages)",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "",
+      childAge: "All ages",
+      tiers: [
+        { key: "pax", label: "Per Person", price: 29 }
+      ]
+    },
+    {
+      id: "sen-15",
+      category: "Sentosa Island",
+      name: "AltitudeX Indoor Skydiving",
+      terms: "Indoor wind tunnel skydiving",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "7+ yrs",
+      tiers: [
+        { key: "teaser", label: "Teaser Package (1 dive)", price: 52 },
+        { key: "challenge", label: "Challenge Package (2 skydives)", price: 88 }
+      ]
+    },
+    {
+      id: "sen-16",
+      category: "Sentosa Island",
+      name: "Scentopia @ Sentosa",
+      terms: "Perfume making workshop",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "",
+      tiers: [
+        { key: "ml30", label: "30 ml Perfume", price: 50 },
+        { key: "ml100", label: "100 ml Perfume", price: 64 }
+      ]
+    },
+    {
+      id: "sen-17",
+      category: "Sentosa Island",
+      name: "AJ Hackett Sentosa",
+      terms: "Fixed date; Siloso Beach",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "1 hr",
+      childAge: "",
+      tiers: [
+        { key: "swing", label: "Giant Swing", price: 47 },
+        { key: "bungy", label: "Bungy Jump", price: 91 },
+        { key: "bridge", label: "Skybridge", price: 12 }
+      ]
+    },
+
+    // 5. Science, Tours, Jewel & Legoland
+    {
+      id: "stj-1",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Science Centre + Omni Theatre",
+      terms: "Combo entry",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 21 },
+        { key: "child", label: "Child (3–12y)", price: 19 }
+      ]
+    },
+    {
+      id: "stj-2",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "KidsSTOP",
+      terms: "Adult (9+ yrs) / Child (2–8 yrs)",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "2 hrs",
+      childAge: "2–8 yrs",
+      tiers: [
+        { key: "adult", label: "Adult (9+ yrs)", price: 13 },
+        { key: "child", label: "Child (2–8 yrs)", price: 20 }
+      ]
+    },
+    {
+      id: "stj-3",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Singapore Duck Tour / Dukw Tour",
+      terms: "Fixed date & time",
+      hours: "Fixed Date & Time",
+      lastEntry: "30 mins before",
+      ticketType: "Fixed Date & Time",
+      duration: "1 hr",
+      childAge: "2–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 43 },
+        { key: "child", label: "Child (2–12y)", price: 33 },
+        { key: "infant", label: "Infant", price: 19 }
+      ]
+    },
+    {
+      id: "stj-4",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Big Bus Hop On Hop Off (Day Tour)",
+      terms: "1-day full pass city tour; Open Date / Fixed Date",
+      hours: "09:40 – 17:00",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "3 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 48 },
+        { key: "child", label: "Child (3–12y)", price: 37 }
+      ]
+    },
+    {
+      id: "stj-5",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "FunVee City Tours Open Top Bus",
+      terms: "2 hrs; Fixed date; closed Mondays",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Fixed Date",
+      duration: "2 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "both", label: "Adult & Child (3–12y)", price: 24 }
+      ]
+    },
+    {
+      id: "stj-6",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Canopy Park",
+      terms: "Standard entry",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "both", label: "Adult & Child (3–12y)", price: 10 }
+      ]
+    },
+    {
+      id: "stj-7",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Canopy Bridge",
+      terms: "Includes free Canopy Park",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "both", label: "Adult & Child (3–12y)", price: 12 }
+      ]
+    },
+    {
+      id: "stj-8",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Hedge Maze",
+      terms: "Includes free Canopy Park",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 13 },
+        { key: "child", label: "Child (3–12y)", price: 11 }
+      ]
+    },
+    {
+      id: "stj-9",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Mirror Maze",
+      terms: "Includes free Canopy Park",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 16 },
+        { key: "child", label: "Child (3–12y)", price: 13 }
+      ]
+    },
+    {
+      id: "stj-10",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Sky Nets Walking",
+      terms: "Includes free Canopy Park",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 16 },
+        { key: "child", label: "Child (3–12y)", price: 13 }
+      ]
+    },
+    {
+      id: "stj-11",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Sky Nets Bouncing",
+      terms: "Includes free Canopy Park",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1 hr",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 20 },
+        { key: "child", label: "Child (3–12y)", price: 16 }
+      ]
+    },
+    {
+      id: "stj-12",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Jewel Changi — Changi Experience Studio",
+      terms: "Standard entry",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1.5 hrs",
+      childAge: "3–12 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 21 },
+        { key: "child", label: "Child (3–12y)", price: 16 }
+      ]
+    },
+    {
+      id: "stj-13",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland JB — Lego Theme Park",
+      terms: "Closed Wednesdays",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "6 hrs",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 54 },
+        { key: "child", label: "Child (3–11y)", price: 46 }
+      ]
+    },
+    {
+      id: "stj-14",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland JB — Lego Water Park",
+      terms: "Closed Tuesdays",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "4 hrs",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 43 },
+        { key: "child", label: "Child (3–11y)", price: 36 }
+      ]
+    },
+    {
+      id: "stj-15",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland JB — Sea Life",
+      terms: "Standard entry",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "1.5 hrs",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 27 },
+        { key: "child", label: "Child (3–11y)", price: 22 }
+      ]
+    },
+    {
+      id: "stj-16",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland Combo — Theme + Sea Life",
+      terms: "Same day",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "7 hrs",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 72 },
+        { key: "child", label: "Child (3–11y)", price: 60 }
+      ]
+    },
+    {
+      id: "stj-17",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland 3-Park Combo 1-Day",
+      terms: "Theme + Water + Sea Life (1 day)",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "8 hrs",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 86 },
+        { key: "child", label: "Child (3–11y)", price: 75 }
+      ]
+    },
+    {
+      id: "stj-18",
+      category: "Science, Tours, Jewel & Legoland",
+      name: "Legoland 3-Park Combo 2-Day",
+      terms: "Theme + Water + Sea Life (2 days; limited offer)",
+      hours: "",
+      lastEntry: "",
+      ticketType: "Open Date",
+      duration: "2 days",
+      childAge: "3–11 yrs",
+      tiers: [
+        { key: "adult", label: "Adult", price: 112 },
+        { key: "child", label: "Child (3–11y)", price: 102 }
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = "etour_sg_etickets_v3";
+let activeCategory = "ALL";
+let adminUnlocked = false;
+let cart = {}; // { "itemId::tierKey": qty }
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+}
+
+/**
+ * Sorts an attraction's price tiers in ascending order by price ($0 / free first,
+ * then lowest to highest SGD; quote-only / 0 non-free tiers placed last).
+ */
+function sortTiersAscending(tiers) {
+  if (!Array.isArray(tiers)) return [];
+  return [...tiers].sort((a, b) => {
+    const aPrice = Number(a.price || 0);
+    const bPrice = Number(b.price || 0);
+    const aIsEnquiry = !a.free && aPrice === 0;
+    const bIsEnquiry = !b.free && bPrice === 0;
+    if (aIsEnquiry && !bIsEnquiry) return 1;
+    if (!aIsEnquiry && bIsEnquiry) return -1;
+    return aPrice - bPrice;
+  });
+}
+
+function normalizeCatalogPriceOrder(stateObj) {
+  if (!stateObj || !Array.isArray(stateObj.items)) return stateObj;
+  stateObj.items.forEach(item => {
+    item.tiers = sortTiersAscending(item.tiers);
+  });
+  return stateObj;
+}
+
+function loadInitialState() {
+  const embedded = document.getElementById("embeddedEtourState");
+  if (embedded && embedded.textContent.trim()) {
+    try {
+      return normalizeCatalogPriceOrder(JSON.parse(embedded.textContent));
+    } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return normalizeCatalogPriceOrder(JSON.parse(saved));
+  } catch (e) {}
+  return normalizeCatalogPriceOrder(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+}
+
+let appState = loadInitialState();
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* =========================================================
+   LOGOS & HERO BRANDING
+   ========================================================= */
+function renderBrandingAssets() {
+  const cfg = appState.config;
+
+  const skyBox = document.getElementById("skylineContainer");
+  const skySrc = cfg.skylineDataUrl || "FB page.JPG";
+  skyBox.innerHTML = `<img src="${escapeHtml(skySrc)}" alt="E-TOUR Singapore Skyline" class="skyline-backdrop" onerror="this.parentElement.innerHTML = SVG_SKYLINE_FALLBACK;">`;
+
+  const embBox = document.getElementById("emblemContainer");
+  const embSrc = cfg.emblemDataUrl || "WAPP.PNG";
+  embBox.innerHTML = `<img src="${escapeHtml(embSrc)}" alt="E-TOUR Logo" onerror="this.parentElement.innerHTML = SVG_EMBLEM_FALLBACK;">`;
+
+  const titleEl = document.getElementById("heroTitleDisplay");
+  if (/^E-TOUR/i.test(cfg.title)) {
+    const rest = cfg.title.replace(/^E-TOUR/i, "");
+    titleEl.innerHTML = `<span class="brand-e">E-</span><span class="brand-tur">TOUR</span>${escapeHtml(rest)}`;
+  } else {
+    titleEl.textContent = cfg.title;
+  }
+
+  document.getElementById("heroDateBadge").textContent = cfg.dateBadge;
+  document.getElementById("heroWhatsappDisplay").textContent = `📲 WhatsApp ${cfg.contactName}: ${cfg.displayPhone} (${cfg.policy})`;
+  document.getElementById("heroEmailDisplay").textContent = `✉️ ${cfg.email}`;
+
+  document.getElementById("cartNoticeDisplay").innerHTML = `<strong>Processing &amp; Delivery:</strong> ${escapeHtml(cfg.notice)}`;
+  document.getElementById("btnSendWhatsapp").innerHTML = `💬 Send Order via WhatsApp to ${escapeHtml(cfg.contactName)} (${escapeHtml(cfg.displayPhone)})`;
+
+  document.getElementById("footerContact").textContent = `${cfg.contactName} ${cfg.displayPhone}`;
+  document.getElementById("footerPolicy").textContent = cfg.policy;
+  document.getElementById("footerEmail").textContent = cfg.email;
+  document.getElementById("footerTermsText").textContent = `${cfg.notice} Malaysia, Hong Kong & Dubai attractions available on request.`;
+}
+
+/* =========================================================
+   CUSTOMER ORDER FORM RENDERING & CART
+   ========================================================= */
+function renderCategoryPills() {
+  const cats = [...new Set(appState.items.map(i => i.category))];
+  const pills = [{ key: "ALL", label: `All (${appState.items.length})` }, ...cats.map(c => ({ key: c, label: c }))];
+  document.getElementById("custCatPills").innerHTML = pills.map(p => `
+    <button type="button" class="cat-pill ${activeCategory === p.key ? "active" : ""}" onclick="setCategory('${escapeHtml(p.key).replace(/'/g, "\\'")}')">
+      ${escapeHtml(p.label)}
+    </button>
+  `).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCustomerCatalog();
+}
+
+function renderCustomerCatalog() {
+  renderCategoryPills();
+  const q = document.getElementById("custSearchInput").value.trim().toLowerCase();
+  const container = document.getElementById("catalogContainer");
+
+  const filtered = appState.items.filter(item => {
+    if (activeCategory !== "ALL" && item.category !== activeCategory) return false;
+    if (!q) return true;
+    return (
+      item.name.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.terms.toLowerCase().includes(q) ||
+      (item.hours && item.hours.toLowerCase().includes(q)) ||
+      (item.ticketType && item.ticketType.toLowerCase().includes(q)) ||
+      (item.childAge && item.childAge.toLowerCase().includes(q)) ||
+      item.tiers.some(t => t.label.toLowerCase().includes(q))
+    );
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="filter-card" style="text-align:center; padding:30px; color:#64748b;">No attractions found matching "<strong>${escapeHtml(q)}</strong>".</div>`;
+    return;
+  }
+
+  const groups = [];
+  const map = new Map();
+  filtered.forEach(item => {
+    if (!map.has(item.category)) {
+      const arr = [];
+      map.set(item.category, arr);
+      groups.push({ category: item.category, items: arr });
+    }
+    map.get(item.category).push(item);
+  });
+
+  container.innerHTML = groups.map(g => `
+    <section class="cat-section">
+      <h2 class="cat-heading">${escapeHtml(g.category)}</h2>
+      ${g.items.map(renderTicketCard).join("")}
+    </section>
+  `).join("");
+}
+
+function renderMetaBadges(item) {
+  const badges = [];
+  if (item.hours) badges.push(`<span class="meta-badge hours">🕒 Hours: ${escapeHtml(item.hours)}</span>`);
+  if (item.lastEntry) badges.push(`<span class="meta-badge last-entry">🚪 Last Entry: ${escapeHtml(item.lastEntry)}</span>`);
+  if (item.ticketType) badges.push(`<span class="meta-badge ticket-type">🎟️ ${escapeHtml(item.ticketType)}</span>`);
+  if (item.duration) badges.push(`<span class="meta-badge duration">⏳ Duration: ~${escapeHtml(item.duration)}</span>`);
+  if (item.childAge) badges.push(`<span class="meta-badge child-age">🧒 Child: ${escapeHtml(item.childAge)}</span>`);
+  return badges.length ? `<div class="meta-badges">${badges.join("")}</div>` : "";
+}
+
+function renderTicketCard(item) {
+  let cardQty = 0;
+  let cardSub = 0;
+  item.tiers.forEach(t => {
+    const q = cart[`${item.id}::${t.key}`] || 0;
+    cardQty += q;
+    cardSub += q * Number(t.price || 0);
+  });
+
+  return `
+    <article class="ticket-card ${cardQty > 0 ? "has-qty" : ""}">
+      <div class="ticket-card-top">
+        <div>
+          <h3 class="ticket-title">${escapeHtml(item.name)}</h3>
+          <p class="ticket-terms">${escapeHtml(item.terms)}</p>
+          ${renderMetaBadges(item)}
+        </div>
+        ${cardQty > 0 ? `<span class="line-subtotal-pill">${cardQty} ticket${cardQty > 1 ? "s" : ""} • $${cardSub}</span>` : ""}
+      </div>
+      <div class="tiers-row">
+        ${item.tiers.map(t => {
+          const key = `${item.id}::${t.key}`;
+          const qty = cart[key] || 0;
+          let priceStr = `$${t.price}`;
+          if (t.free) priceStr = "Free ($0)";
+          else if (Number(t.price) === 0) priceStr = "Enquire Price";
+          return `
+            <div class="tier-chip">
+              <div>
+                <span class="tier-name">${escapeHtml(t.label)}</span>
+                <span class="tier-cost">${priceStr}</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="updateCartQty('${escapeHtml(item.id)}', '${escapeHtml(t.key)}', -1)">−</button>
+                <span class="step-count">${qty}</span>
+                <button type="button" class="step-btn add" onclick="updateCartQty('${escapeHtml(item.id)}', '${escapeHtml(t.key)}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </article>
+  `;
+}
+
+function updateCartQty(itemId, tierKey, delta) {
+  const k = `${itemId}::${tierKey}`;
+  const next = Math.max(0, (cart[k] || 0) + delta);
+  if (next === 0) delete cart[k];
+  else cart[k] = next;
+  renderCustomerCatalog();
+  renderCart();
+}
+
+function removeCartLine(cartKey) {
+  delete cart[cartKey];
+  renderCustomerCatalog();
+  renderCart();
+}
+
+function clearCart() {
+  cart = {};
+  renderCustomerCatalog();
+  renderCart();
+  showToast("Order cart cleared");
+}
+
+function getOrderSummaryData() {
+  const lines = [];
+  let totalTickets = 0;
+  let grandTotal = 0;
+
+  appState.items.forEach(item => {
+    item.tiers.forEach(t => {
+      const cartKey = `${item.id}::${t.key}`;
+      const qty = cart[cartKey] || 0;
+      if (qty > 0) {
+        const unit = Number(t.price || 0);
+        const sub = qty * unit;
+        totalTickets += qty;
+        grandTotal += sub;
+        lines.push({
+          cartKey,
+          name: item.name,
+          tierLabel: t.label,
+          qty,
+          unit,
+          sub,
+          isEnquiry: !t.free && unit === 0
+        });
+      }
+    });
+  });
+
+  return { lines, totalTickets, grandTotal };
+}
+
+function renderCart() {
+  const { lines, totalTickets, grandTotal } = getOrderSummaryData();
+  document.getElementById("cartTicketCount").textContent = `${totalTickets} Ticket${totalTickets === 1 ? "" : "s"}`;
+  document.getElementById("cartGrandTotal").textContent = `$${grandTotal}`;
+  document.getElementById("mobTicketCount").textContent = `${totalTickets} ticket${totalTickets === 1 ? "" : "s"} selected`;
+  document.getElementById("mobGrandTotal").textContent = `Total: $${grandTotal}`;
+
+  const listEl = document.getElementById("cartItemsList");
+  if (!lines.length) {
+    listEl.innerHTML = `<div class="cart-empty">No tickets selected yet.<br>Tap <strong>+</strong> next to any attraction to build your order.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = lines.map(ln => `
+    <div class="cart-row">
+      <div>
+        <div class="cart-row-name">${escapeHtml(ln.name)}</div>
+        <div class="cart-row-meta">${escapeHtml(ln.tierLabel)} × ${ln.qty} (${ln.isEnquiry ? "Enquire Price" : "@ $" + ln.unit})</div>
+      </div>
+      <div class="cart-row-right">
+        <span class="cart-row-price">${ln.isEnquiry ? "Quote" : "$" + ln.sub}</span>
+        <button type="button" class="mini-del" title="Remove" onclick="removeCartLine('${escapeHtml(ln.cartKey)}')">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function scrollToCart() {
+  document.getElementById("cartPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+function formatCustomerWhatsappMessage() {
+  const { lines, totalTickets, grandTotal } = getOrderSummaryData();
+  if (!lines.length) return null;
+
+  const custName = document.getElementById("custName").value.trim();
+  const custDates = document.getElementById("custDates").value.trim();
+  const custNotes = document.getElementById("custNotes").value.trim();
+
+  const out = [];
+  out.push(`*E-TOUR SINGAPORE — E-TICKET ORDER*`);
+  if (custName) out.push(`👤 *Name:* ${custName}`);
+  if (custDates) out.push(`📅 *Visit Date(s) / Slot:* ${custDates}`);
+  if (custNotes) out.push(`📝 *Notes / Email:* ${custNotes}`);
+  out.push(`━━━━━━━━━━━━━━━━━━━━`);
+
+  lines.forEach((ln, idx) => {
+    out.push(`${idx + 1}. *${ln.name}*`);
+    if (ln.isEnquiry) {
+      out.push(`   • ${ln.tierLabel}: ${ln.qty} × _(Please quote rate)_`);
+    } else {
+      out.push(`   • ${ln.tierLabel}: ${ln.qty} × $${ln.unit} = *$${ln.sub}*`);
+    }
+  });
+
+  out.push(`━━━━━━━━━━━━━━━━━━━━`);
+  out.push(`🎟️ *Total Tickets:* ${totalTickets}`);
+  out.push(`💰 *ESTIMATED TOTAL (SGD): $${grandTotal}*`);
+  out.push(``);
+  out.push(`_Hi ${appState.config.contactName}, please confirm availability & payment details for my E-Tickets._`);
+
+  return out.join("\n");
+}
+
+function sendOrderToWhatsapp() {
+  const msg = formatCustomerWhatsappMessage();
+  if (!msg) {
+    showToast("Please select at least 1 ticket before sending your order!");
+    return;
+  }
+  const phone = (appState.config.whatsappDigits || "6591820918").replace(/\D/g, "");
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+}
+
+function copyOrderSummary() {
+  const msg = formatCustomerWhatsappMessage();
+  if (!msg) {
+    showToast("Please select at least 1 ticket first!");
+    return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = msg;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast("✅ Order summary copied to clipboard!");
+}
+
+/* =========================================================
+   PIN-PROTECTED ADMIN MODE & PRICE MANAGEMENT
+   ========================================================= */
+function handleAdminButtonClick() {
+  if (adminUnlocked) {
+    enterAdminMode();
+  } else {
+    document.getElementById("pinInput").value = "";
+    document.getElementById("pinErrorMsg").style.display = "none";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => document.getElementById("pinInput").focus(), 60);
+  }
+}
+
+function closePinModal() {
+  document.getElementById("pinModal").classList.remove("open");
+}
+
+function verifyAdminPin() {
+  const entered = document.getElementById("pinInput").value.trim();
+  const expected = String(appState.config.adminPin || "1234").trim();
+  if (entered === expected) {
+    adminUnlocked = true;
+    closePinModal();
+    enterAdminMode();
+    showToast("🔓 Admin Price Manager unlocked");
+  } else {
+    document.getElementById("pinErrorMsg").style.display = "block";
+  }
+}
+
+function enterAdminMode() {
+  document.getElementById("customerView").classList.add("hidden");
+  document.getElementById("siteFooter").classList.add("hidden");
+  document.getElementById("mobileCartBar").style.display = "none";
+  document.getElementById("adminView").classList.add("active");
+  document.getElementById("btnLockAdmin").style.display = "none";
+  document.getElementById("btnExitAdmin").style.display = "inline-flex";
+  populateAdminFields();
+  renderAdminTable();
+}
+
+function exitAdminMode() {
+  document.getElementById("adminView").classList.remove("active");
+  document.getElementById("customerView").classList.remove("hidden");
+  document.getElementById("siteFooter").classList.remove("hidden");
+  document.getElementById("mobileCartBar").style.display = "";
+  document.getElementById("btnExitAdmin").style.display = "none";
+  document.getElementById("btnLockAdmin").style.display = "inline-flex";
+  renderBrandingAssets();
+  renderCustomerCatalog();
+  renderCart();
+}
+
+function populateAdminFields() {
+  const cfg = appState.config;
+  document.getElementById("admTitle").value = cfg.title;
+  document.getElementById("admDateBadge").value = cfg.dateBadge;
+  document.getElementById("admContactName").value = cfg.contactName;
+  document.getElementById("admWaDigits").value = cfg.whatsappDigits;
+  document.getElementById("admDisplayPhone").value = cfg.displayPhone;
+  document.getElementById("admPolicy").value = cfg.policy;
+  document.getElementById("admEmail").value = cfg.email;
+  document.getElementById("admPin").value = cfg.adminPin;
+  document.getElementById("admNotice").value = cfg.notice;
+}
+
+function syncConfigFromAdmin() {
+  const cfg = appState.config;
+  cfg.title = document.getElementById("admTitle").value;
+  cfg.dateBadge = document.getElementById("admDateBadge").value;
+  cfg.contactName = document.getElementById("admContactName").value;
+  cfg.whatsappDigits = document.getElementById("admWaDigits").value;
+  cfg.displayPhone = document.getElementById("admDisplayPhone").value;
+  cfg.policy = document.getElementById("admPolicy").value;
+  cfg.email = document.getElementById("admEmail").value;
+  cfg.adminPin = document.getElementById("admPin").value || "1234";
+  cfg.notice = document.getElementById("admNotice").value;
+  saveState();
+  renderBrandingAssets();
+}
+
+function handleLogoUpload(event, targetKey) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    appState.config[targetKey] = e.target.result;
+    saveState();
+    renderBrandingAssets();
+    showToast("✅ Logo embedded! Remember to download updated index.html to save permanently.");
+  };
+  reader.readAsDataURL(file);
+}
+
+function getFilteredAdminItems() {
+  const catFilter = document.getElementById("admCatFilter").value;
+  const q = document.getElementById("admSearchInput").value.trim().toLowerCase();
+  return appState.items.filter(item => {
+    if (catFilter !== "ALL" && item.category !== catFilter) return false;
+    if (!q) return true;
+    return (
+      item.name.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.terms.toLowerCase().includes(q) ||
+      (item.hours && item.hours.toLowerCase().includes(q)) ||
+      (item.childAge && item.childAge.toLowerCase().includes(q))
+    );
+  });
+}
+
+function renderAdminTable() {
+  const catSel = document.getElementById("admCatFilter");
+  const prevCat = catSel.value;
+  const cats = [...new Set(appState.items.map(i => i.category))];
+  catSel.innerHTML = `<option value="ALL">All Categories (${appState.items.length})</option>` +
+    cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  if (cats.includes(prevCat)) catSel.value = prevCat;
+
+  const filtered = getFilteredAdminItems();
+  document.getElementById("admCountBadge").textContent = filtered.length;
+
+  document.getElementById("admTableBody").innerHTML = filtered.map(item => `
+    <tr>
+      <td><input type="text" value="${escapeHtml(item.category)}" onchange="admUpdateField('${escapeHtml(item.id)}', 'category', this.value)"></td>
+      <td><input type="text" style="font-weight:700;" value="${escapeHtml(item.name)}" oninput="admUpdateField('${escapeHtml(item.id)}', 'name', this.value)"></td>
+      <td>
+        <input type="text" value="${escapeHtml(item.terms)}" placeholder="Terms / notes" oninput="admUpdateField('${escapeHtml(item.id)}', 'terms', this.value)" style="margin-bottom:5px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+          <input type="text" value="${escapeHtml(item.hours || '')}" placeholder="Hours (e.g. 10:00–19:00)" oninput="admUpdateField('${escapeHtml(item.id)}', 'hours', this.value)">
+          <input type="text" value="${escapeHtml(item.lastEntry || '')}" placeholder="Last Entry (e.g. 18:00)" oninput="admUpdateField('${escapeHtml(item.id)}', 'lastEntry', this.value)">
+          <input type="text" value="${escapeHtml(item.duration || '')}" placeholder="Duration (e.g. 3 hrs)" oninput="admUpdateField('${escapeHtml(item.id)}', 'duration', this.value)">
+          <input type="text" value="${escapeHtml(item.childAge || '')}" placeholder="Child Age (e.g. 3–12 yrs)" oninput="admUpdateField('${escapeHtml(item.id)}', 'childAge', this.value)">
+        </div>
+      </td>
+      <td>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          ${item.tiers.map((t, idx) => `
+            <div style="display:flex; align-items:center; gap:5px;">
+              <input type="text" value="${escapeHtml(t.label)}" style="flex:1; padding:4px 6px;" oninput="admUpdateTier('${escapeHtml(item.id)}', ${idx}, 'label', this.value)">
+              <span style="font-weight:800;">$</span>
+              <input type="number" value="${Number(t.price)}" style="width:68px; text-align:center; font-weight:800; padding:4px;" oninput="admUpdateTier('${escapeHtml(item.id)}', ${idx}, 'price', this.value)">
+              ${item.tiers.length > 1 ? `<button type="button" class="btn-danger btn-sm" style="padding:3px 6px;" onclick="admRemoveTier('${escapeHtml(item.id)}', ${idx})">✕</button>` : ""}
+            </div>
+          `).join("")}
+          <button type="button" class="btn-outline btn-sm" style="align-self:flex-start; padding:2px 7px; font-size:12px;" onclick="admAddTier('${escapeHtml(item.id)}')">+ Add Tier</button>
+        </div>
+      </td>
+      <td style="text-align:center;">
+        <button type="button" class="btn-danger btn-sm" onclick="admDeleteItem('${escapeHtml(item.id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function admUpdateField(id, field, val) {
+  const item = appState.items.find(i => i.id === id);
+  if (!item) return;
+  item[field] = val;
+  saveState();
+}
+
+function admUpdateTier(id, idx, field, val) {
+  const item = appState.items.find(i => i.id === id);
+  if (!item || !item.tiers[idx]) return;
+  item.tiers[idx][field] = field === "price" ? Math.max(0, Number(val) || 0) : val;
+  if (field === "price") {
+    item.tiers = sortTiersAscending(item.tiers);
+    saveState();
+    renderAdminTable();
+    return;
+  }
+  saveState();
+}
+
+function admSortAllTiersAscending() {
+  appState.items.forEach(item => {
+    item.tiers = sortTiersAscending(item.tiers);
+  });
+  saveState();
+  renderAdminTable();
+  showToast("⇅ Sorted all attraction ticket tiers in ascending price order");
+}
+
+function admAddTier(id) {
+  const item = appState.items.find(i => i.id === id);
+  if (!item) return;
+  item.tiers.push({ key: "t_" + Date.now(), label: "Senior / Bundle", price: 30 });
+  item.tiers = sortTiersAscending(item.tiers);
+  saveState();
+  renderAdminTable();
+}
+
+function admRemoveTier(id, idx) {
+  const item = appState.items.find(i => i.id === id);
+  if (!item || item.tiers.length <= 1) return;
+  item.tiers.splice(idx, 1);
+  saveState();
+  renderAdminTable();
+}
+
+function admDeleteItem(id) {
+  appState.items = appState.items.filter(i => i.id !== id);
+  saveState();
+  renderAdminTable();
+  showToast("Item deleted");
+}
+
+function admAddNewAttraction() {
+  const catSel = document.getElementById("admCatFilter").value;
+  const cat = catSel !== "ALL" ? catSel : (appState.items[0]?.category || "Resorts World & Dolphin");
+  appState.items.unshift({
+    id: "item-" + Date.now(),
+    category: cat,
+    name: "New Attraction Package",
+    terms: "Fixed date / Open ticket",
+    hours: "10:00 – 19:00",
+    lastEntry: "18:00",
+    ticketType: "Open Date",
+    duration: "2 hrs",
+    childAge: "3–12 yrs",
+    tiers: [
+      { key: "adult", label: "Adult", price: 35 },
+      { key: "child", label: "Child", price: 28 }
+    ]
+  });
+  saveState();
+  renderAdminTable();
+  showToast("Added new attraction at top");
+}
+
+function bulkAdjustPrices(delta) {
+  if (!delta || isNaN(delta)) return;
+  const scope = document.getElementById("admBulkScope").value;
+  const targetItems = scope === "FILTERED" ? getFilteredAdminItems() : appState.items;
+
+  targetItems.forEach(item => {
+    item.tiers.forEach(t => {
+      if (t.free || Number(t.price) === 0) return;
+      t.price = Math.max(0, Number(t.price) + delta);
+    });
+  });
+  saveState();
+  renderAdminTable();
+  showToast(`Adjusted ${targetItems.length} item(s) by ${delta > 0 ? "+$" + delta : "-$" + Math.abs(delta)}`);
+}
+
+function applyCustomDelta() {
+  const d = Number(document.getElementById("admCustomDelta").value);
+  if (!d || isNaN(d)) {
+    showToast("Enter a non-zero dollar amount");
+    return;
+  }
+  bulkAdjustPrices(d);
+}
+
+function admResetBaseline() {
+  appState = normalizeCatalogPriceOrder(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  saveState();
+  populateAdminFields();
+  renderAdminTable();
+  renderBrandingAssets();
+  showToast("Reset to Dec 2026 Default Catalog (Prices Ascending)");
+}
+
+/* Copy Formatted WhatsApp Price List */
+function copyWhatsappPriceList() {
+  const cfg = appState.config;
+  const out = [];
+  out.push(`*${cfg.title.toUpperCase()}*`);
+  out.push(`_${cfg.dateBadge}_`);
+  out.push(`📲 *WhatsApp ${cfg.contactName} ${cfg.displayPhone}* (${cfg.policy})`);
+  out.push(`✉️ ${cfg.email}`);
+  out.push("");
+
+  let curCat = "";
+  appState.items.forEach(item => {
+    if (item.category !== curCat) {
+      curCat = item.category;
+      out.push(`*━━ ${curCat.toUpperCase()} ━━*`);
+    }
+    const rates = item.tiers.map(t => {
+      if (t.free) return `${t.label}: *Free*`;
+      if (Number(t.price) === 0) return `${t.label}: *Enquire*`;
+      return `${t.label}: *$${t.price}*`;
+    }).join(" | ");
+    const extras = [
+      item.hours ? `Hours: ${item.hours}` : "",
+      item.lastEntry ? `Last Entry: ${item.lastEntry}` : "",
+      item.childAge ? `Child: ${item.childAge}` : ""
+    ].filter(Boolean).join(", ");
+    const extraStr = extras ? ` [${extras}]` : "";
+    out.push(`• *${item.name}* _(${item.terms})_${extraStr} — ${rates}`);
+  });
+
+  out.push("");
+  out.push(`📌 *Terms:* ${cfg.notice}`);
+  out.push(`🌍 _Malaysia, Hong Kong & Dubai attractions available on request._`);
+
+  const ta = document.createElement("textarea");
+  ta.value = out.join("\n");
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast("✅ Copied formatted WhatsApp price list!");
+}
+
+/* Download Self-Contained index.html with Current State Baked In */
+function downloadStandaloneHtml() {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#customerView").classList.remove("hidden");
+  clone.querySelector("#siteFooter").classList.remove("hidden");
+  clone.querySelector("#adminView").classList.remove("active");
+  clone.querySelector("#btnLockAdmin").style.display = "inline-flex";
+  clone.querySelector("#btnExitAdmin").style.display = "none";
+
+  const oldEmbed = clone.querySelector("#embeddedEtourState");
+  if (oldEmbed) oldEmbed.remove();
+
+  const scriptEl = document.createElement("script");
+  scriptEl.id = "embeddedEtourState";
+  scriptEl.type = "application/json";
+  scriptEl.textContent = JSON.stringify(appState);
+  clone.querySelector("body").appendChild(scriptEl);
+
+  const html = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  showToast("💾 Downloaded standalone index.html ready for GitHub Pages or Offline!");
+}
+
+/* Native HTML5 Canvas E-TOUR Branded PNG Flyer Generator */
+function downloadPngFlyer() {
+  const cfg = appState.config;
+  const scale = 2;
+  const W = 1080;
+  const padX = 36;
+  const innerW = W - padX * 2;
+  const tealDark = "#0f766e";
+  const tealSoft = "#ccfbf1";
+  const crimson = "#b91c1c";
+
+  const groups = [];
+  const map = new Map();
+  appState.items.forEach(item => {
+    if (!map.has(item.category)) {
+      const arr = [];
+      map.set(item.category, arr);
+      groups.push({ category: item.category, items: arr });
+    }
+    map.get(item.category).push(item);
+  });
+
+  const mCanvas = document.createElement("canvas");
+  const mctx = mCanvas.getContext("2d");
+  function wrap(ctx, text, maxW, font) {
+    ctx.font = font;
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (let w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+
+  const colW = [310, 410, 288];
+  const prepared = groups.map(g => ({
+    category: g.category,
+    rows: g.items.map(it => {
+      const priceStr = it.tiers.map(t => {
+        if (t.free) return `${t.label}: Free`;
+        if (Number(t.price) === 0) return `${t.label}: Enquire`;
+        return `${t.label}: $${t.price}`;
+      }).join("  |  ");
+      const metaBits = [
+        it.hours ? `Hours: ${it.hours}` : "",
+        it.lastEntry ? `Last Entry: ${it.lastEntry}` : "",
+        it.duration ? `Dur: ~${it.duration}` : "",
+        it.childAge ? `Child: ${it.childAge}` : ""
+      ].filter(Boolean).join(" • ");
+      const fullTerms = metaBits ? `${it.terms} (${metaBits})` : it.terms;
+
+      const nLines = wrap(mctx, it.name, colW[0] - 16, "bold 14px sans-serif");
+      const tLines = wrap(mctx, fullTerms, colW[1] - 16, "12.5px sans-serif");
+      const pLines = wrap(mctx, priceStr, colW[2] - 16, "bold 13.5px sans-serif");
+      const maxL = Math.max(nLines.length, tLines.length, pLines.length);
+      return { nLines, tLines, pLines, h: Math.max(30, maxL * 18 + 12) };
+    })
+  }));
+
+  let bodyH = 0;
+  prepared.forEach(g => {
+    bodyH += 34;
+    g.rows.forEach(r => bodyH += r.h);
+  });
+  const totalH = 28 + 126 + 14 + 34 + bodyH + 74;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W * scale;
+  canvas.height = totalH * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, totalH);
+
+  let y = 28;
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(padX, y, innerW, 126);
+  ctx.fillStyle = crimson;
+  ctx.fillRect(padX, y + 120, innerW, 6);
+
+  const cx = padX + 56, cy = y + 60;
+  ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = crimson; ctx.stroke();
+  ctx.font = "900 16px sans-serif";
+  ctx.fillStyle = crimson; ctx.fillText("E-", cx - 31, cy + 6);
+  ctx.beginPath(); ctx.arc(cx - 5, cy, 9, 0, Math.PI * 2); ctx.fillStyle = "#0284c7"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx - 6, cy - 1, 5, 0, Math.PI * 2); ctx.fillStyle = "#22c55e"; ctx.fill();
+  ctx.fillStyle = "#0f172a"; ctx.fillText("UR", cx + 6, cy + 6);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 28px sans-serif";
+  ctx.fillText(cfg.title, padX + 114, y + 44);
+
+  ctx.fillStyle = "#fde047";
+  ctx.font = "bold 17px sans-serif";
+  ctx.fillText(`${cfg.dateBadge}  •  WhatsApp ${cfg.contactName}: ${cfg.displayPhone} (${cfg.policy})`, padX + 114, y + 76);
+
+  ctx.fillStyle = "#99f6e4";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText(`Email: ${cfg.email}  |  Singapore, Malaysia, Hong Kong & Dubai E-Tickets`, padX + 114, y + 104);
+
+  y += 140;
+  ctx.fillStyle = tealDark;
+  ctx.fillRect(padX, y, innerW, 34);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillText("Attraction / Package", padX + 10, y + 22);
+  ctx.fillText("Terms, Hours & Child Age", padX + colW[0] + 10, y + 22);
+  ctx.fillText("Rates (SGD)", padX + colW[0] + colW[1] + 10, y + 22);
+  y += 34;
+
+  prepared.forEach(g => {
+    ctx.fillStyle = tealSoft;
+    ctx.fillRect(padX, y, innerW, 34);
+    ctx.fillStyle = tealDark;
+    ctx.font = "bold 14.5px sans-serif";
+    ctx.fillText(g.category.toUpperCase(), padX + 10, y + 22);
+    y += 34;
+
+    g.rows.forEach((r, idx) => {
+      ctx.fillStyle = idx % 2 === 1 ? "#f8fafc" : "#ffffff";
+      ctx.fillRect(padX, y, innerW, r.h);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeRect(padX, y, innerW, r.h);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 14px sans-serif";
+      r.nLines.forEach((ln, i) => ctx.fillText(ln, padX + 10, y + 19 + i * 18));
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "12.5px sans-serif";
+      r.tLines.forEach((ln, i) => ctx.fillText(ln, padX + colW[0] + 10, y + 19 + i * 18));
+
+      ctx.fillStyle = crimson;
+      ctx.font = "bold 13.5px sans-serif";
+      r.pLines.forEach((ln, i) => ctx.fillText(ln, padX + colW[0] + colW[1] + 10, y + 19 + i * 18));
+
+      y += r.h;
+    });
+  });
+
+  y += 12;
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(padX, y, innerW, 44);
+  ctx.fillStyle = "#fde047";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText(`WhatsApp ${cfg.contactName} ${cfg.displayPhone} (${cfg.policy})  |  ${cfg.email}`, padX + 18, y + 27);
+
+  const a = document.createElement("a");
+  a.download = `ETOUR_Singapore_Etickets_${new Date().toISOString().slice(0, 10)}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+  showToast("🖼️ E-TOUR Branded PNG Flyer downloaded!");
+}
+
+/* Raw Supplier WhatsApp Parser */
+function openParserModal() { document.getElementById("parserModal").classList.add("open"); }
+function closeParserModal() { document.getElementById("parserModal").classList.remove("open"); }
+
+function runSupplierParser() {
+  const raw = document.getElementById("rawSupplierInput").value.trim();
+  if (!raw) {
+    showToast("Please paste supplier text first");
+    return;
+  }
+  const markup = Number(document.getElementById("parseMarkup").value) || 0;
+  const mode = document.getElementById("parseMode").value;
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+  const parsed = [];
+  let curCat = "Resorts World & Dolphin";
+  let pendingName = "";
+  let pendingTerms = "";
+  let counter = Date.now();
+
+  for (let line of lines) {
+    if (/whatsapp|strictly no calls|processing time|available on request/i.test(line)) continue;
+    const dateMatch = line.match(/price\s+as\s+of\s+([^)]+)/i);
+    if (dateMatch) {
+      appState.config.dateBadge = `Prices Updated ${dateMatch[1].trim()}`;
+      continue;
+    }
+
+    const hasPrice = /\$\d+|\d+\$/.test(line);
+    if (!hasPrice) {
+      if (line.length < 34 && !line.includes("-") && !line.includes("(") && !pendingName) {
+        curCat = line.replace(/[:\-]+$/, "").trim();
+      } else if (line.startsWith("-") || line.startsWith("(")) {
+        const clean = line.replace(/^[-•]\s*/, "");
+        pendingTerms = pendingTerms ? `${pendingTerms}; ${clean}` : clean;
+      } else {
+        const parts = line.split(/\s+-\s+/);
+        pendingName = parts[0].trim();
+        pendingTerms = parts.slice(1).join("; ").trim();
+      }
+    } else {
+      const tiers = [];
+      const adMatch = line.match(/adult\s*\$?(\d+)\$?/i) || line.match(/\$?(\d+)\$?\s*adult/i);
+      const chMatch = line.match(/child(?:ren)?\s*\$?(\d+)\$?/i) || line.match(/\$?(\d+)\$?\s*child/i);
+      const bothMatch = line.match(/adult\s*(?:&|and)\s*child\s*\$?(\d+)\$?/i) || line.match(/\$?(\d+)\$?\s*adult\s*(?:&|and)\s*child/i);
+
+      if (bothMatch) {
+        const p = Number(bothMatch[1]) + markup;
+        tiers.push({ key: "adult", label: "Adult", price: p });
+        tiers.push({ key: "child", label: "Child", price: p });
+      } else {
+        if (adMatch) tiers.push({ key: "adult", label: "Adult", price: Number(adMatch[1]) + markup });
+        if (chMatch) tiers.push({ key: "child", label: "Child", price: Number(chMatch[1]) + markup });
+      }
+
+      if (!tiers.length) {
+        const single = line.match(/\$?(\d+)\$?/);
+        if (single) {
+          tiers.push({ key: "pax", label: "Per Person", price: Number(single[1]) + markup });
+        }
+      }
+
+      let name = pendingName || curCat;
+      const prefix = line.split(/\$?\d+\$?/)[0].replace(/adult|child|senior|regular|premium|vip/gi, "").trim();
+      if (prefix.length > 3 && !/^[-•(]/.test(prefix)) {
+        name = prefix.replace(/[:\-]+$/, "").trim();
+      }
+
+      parsed.push({
+        id: "parsed-" + counter++,
+        category: curCat,
+        name,
+        terms: pendingTerms || "Standard entry",
+        hours: "",
+        lastEntry: "",
+        ticketType: "",
+        duration: "",
+        childAge: "",
+        tiers: sortTiersAscending(tiers)
+      });
+    }
+  }
+
+  if (!parsed.length) {
+    showToast("Could not detect priced lines in pasted text");
+    return;
+  }
+
+  appState.items = mode === "replace" ? parsed : [...parsed, ...appState.items];
+  saveState();
+  populateAdminFields();
+  renderAdminTable();
+  renderBrandingAssets();
+  closeParserModal();
+  showToast(`✅ Imported ${parsed.length} items with +$${markup} markup!`);
+}
+
+/* Initialize */
+window.addEventListener("DOMContentLoaded", () => {
+  renderBrandingAssets();
+  renderCustomerCatalog();
+  renderCart();
+});
+</script>
+</body>
+</html>

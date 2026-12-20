@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">E-TOUR tourist ticket icon</title>
+  <description id="description">A Singapore-themed attraction ticket with a palm tree and travel share symbol</description>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="206" fill="#fff" opacity="0.12"/>
+
+  <g transform="rotate(-7 256 256)">
+    <path d="M92 156h328a28 28 0 0 1 28 28v52c-29 0-52 23-52 52s23 52 52 52v52a28 28 0 0 1-28 28H92a28 28 0 0 1-28-28v-52c29 0 52-23 52-52s-23-52-52-52v-52a28 28 0 0 1 28-28z" fill="#fff"/>
+    <path d="M166 156v264" fill="none" stroke="#b91c1c" stroke-width="8" stroke-dasharray="14 12" opacity="0.72"/>
+    <path d="M188 188h194v44H188z" fill="#fee2e2"/>
+    <text x="285" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="900" fill="#b91c1c">E-TOUR</text>
+  </g>
+
+  <g transform="translate(205 250)">
+    <circle cx="46" cy="46" r="34" fill="#0891b2"/>
+    <path d="M46 12c-5 12-7 21-7 34 0 12 3 23 7 34" fill="none" stroke="#fff" stroke-width="5" opacity="0.9"/>
+    <path d="M12 46h68M18 29c18 9 38 9 56 0M18 63c18-9 38-9 56 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(326 302)">
+    <circle cx="34" cy="34" r="34" fill="#b91c1c" stroke="#fff" stroke-width="5"/>
+    <path d="M34 58V20M34 20l-12 12M34 20l12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

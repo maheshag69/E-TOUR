@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E-TOUR Singapore Attraction E-Tickets — Order Form &amp; Price Manager</title>
+<meta name="description" content="Browse Singapore attraction tickets and share E-TOUR's instant e-ticket quote and booking page.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/svg+xml" href="etour-ticket-icon.svg">
+<link rel="apple-touch-icon" href="etour-ticket-icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-TOUR Singapore Attraction E-Tickets">
+<meta property="og:description" content="Instant Singapore attraction e-ticket quotes and booking form.">
+<meta property="og:url" content="https://maheshag69.github.io/E-TOUR/">
+<meta property="og:image" content="https://maheshag69.github.io/E-TOUR/etour-ticket-icon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="E-TOUR Singapore Attraction E-Tickets">
+<meta name="twitter:description" content="Instant Singapore attraction e-ticket quotes and booking form.">
+<meta name="twitter:image" content="https://maheshag69.github.io/E-TOUR/etour-ticket-icon.svg">
 <style>
   :root {
     --teal: #0d9488;
@@ -765,6 +778,7 @@
     <span>E-TOUR Singapore Attraction E-Tickets • Official Instant Quote &amp; Booking Form</span>
   </div>
   <div class="utility-actions">
+    <button type="button" class="btn-teal btn-sm" id="btnShareSite" onclick="shareTouristSite()" aria-label="Share E-TOUR Singapore E-Tickets">🔗 Share</button>
     <button type="button" id="btnLockAdmin" class="btn-dark btn-sm" onclick="handleAdminButtonClick()">🔒 Admin / Edit Prices</button>
     <button type="button" id="btnExitAdmin" class="btn-crimson btn-sm" style="display:none;" onclick="exitAdminMode()">← Back to Customer Form</button>
   </div>
@@ -2455,6 +2469,39 @@ function showToast(msg) {
   el.classList.add("show");
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+async function shareTouristSite() {
+  const shareData = {
+    title: "E-TOUR Singapore Attraction E-Tickets",
+    text: "Browse and share Singapore attraction ticket options.",
+    url: "https://maheshag69.github.io/E-TOUR/"
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      showToast("✅ E-TOUR link shared!");
+      return;
+    }
+  } catch (error) {
+    if (error && error.name === "AbortError") return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareData.url);
+    showToast("🔗 E-TOUR link copied!");
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = shareData.url;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+    showToast("🔗 E-TOUR link copied!");
+  }
 }
 
 /* =========================================================

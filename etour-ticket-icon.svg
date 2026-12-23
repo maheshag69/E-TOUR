@@ -22,7 +22,8 @@
       <path d="M55 16l17 15 20-5 11 18-12 14-23-4-17-18z" fill="#62b76b" opacity=".9"/>
     </g>
 
-    <text x="385" y="364" fill="#050505" stroke="#050505" stroke-width="1.5" font-size="112" letter-spacing="-4">UR</text>
+    <text x="386" y="364" fill="#050505" stroke="#050505" stroke-width="1.5" font-size="112" letter-spacing="-4">T</text>
+    <text x="458" y="364" fill="#050505" stroke="#050505" stroke-width="1.5" font-size="112" letter-spacing="-4">UR</text>
   </g>
 
   <g transform="translate(155 425)" filter="url(#softShadow)">

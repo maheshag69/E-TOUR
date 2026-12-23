@@ -4,19 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E-TOUR Singapore Attraction E-Tickets — Order Form &amp; Price Manager</title>
-<meta name="description" content="Browse Singapore attraction tickets and share E-TOUR's instant e-ticket quote and booking page.">
-<meta name="theme-color" content="#0d9488">
-<link rel="icon" type="image/svg+xml" href="etour-ticket-icon.svg">
-<link rel="apple-touch-icon" href="etour-ticket-icon.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="E-TOUR Singapore Attraction E-Tickets">
-<meta property="og:description" content="Instant Singapore attraction e-ticket quotes and booking form.">
-<meta property="og:url" content="https://maheshag69.github.io/E-TOUR/">
-<meta property="og:image" content="https://maheshag69.github.io/E-TOUR/etour-ticket-icon.svg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="E-TOUR Singapore Attraction E-Tickets">
-<meta name="twitter:description" content="Instant Singapore attraction e-ticket quotes and booking form.">
-<meta name="twitter:image" content="https://maheshag69.github.io/E-TOUR/etour-ticket-icon.svg">
 <style>
   :root {
     --teal: #0d9488;
@@ -372,6 +359,48 @@
     border-color: #fecaca;
   }
 
+  /* Optional Date of Visit Selector Bar */
+  .visit-date-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 7px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+  .ticket-card.has-qty .visit-date-row {
+    background: #ffffff;
+    border-color: #99f6e4;
+  }
+  .visit-date-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .visit-date-select {
+    width: auto;
+    min-width: 215px;
+    max-width: 100%;
+    flex: 1 1 215px;
+    padding: 6px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .visit-date-select.has-date {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+
   .line-subtotal-pill {
     background: var(--crimson);
     color: #fff;
@@ -518,6 +547,17 @@
   }
   .cart-row-name { font-weight: 700; color: #0f172a; }
   .cart-row-meta { font-size: 12.5px; color: var(--muted); }
+  .cart-row-date {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    border: 1px solid #99f6e4;
+    padding: 1px 7px;
+    border-radius: 5px;
+  }
   .cart-row-right {
     display: flex;
     align-items: center;
@@ -778,7 +818,6 @@
     <span>E-TOUR Singapore Attraction E-Tickets • Official Instant Quote &amp; Booking Form</span>
   </div>
   <div class="utility-actions">
-    <button type="button" class="btn-teal btn-sm" id="btnShareSite" onclick="shareTouristSite()" aria-label="Share E-TOUR Singapore E-Tickets">🔗 Share</button>
     <button type="button" id="btnLockAdmin" class="btn-dark btn-sm" onclick="handleAdminButtonClick()">🔒 Admin / Edit Prices</button>
     <button type="button" id="btnExitAdmin" class="btn-crimson btn-sm" style="display:none;" onclick="exitAdminMode()">← Back to Customer Form</button>
   </div>
@@ -2407,6 +2446,28 @@ const STORAGE_KEY = "etour_sg_etickets_v3";
 let activeCategory = "ALL";
 let adminUnlocked = false;
 let cart = {}; // { "itemId::tierKey": qty }
+let visitDates = {}; // { "itemId": "Sun, 20 Dec 2026" }
+
+/**
+ * Generates the list of dynamic Date of Visit options for the next 45 days from today.
+ */
+function generateVisitDateOptions() {
+  const options = ["Flexible / Open Date"];
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  for (let i = 0; i < 45; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const label = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    options.push(label);
+  }
+  return options;
+}
+
+const VISIT_DATE_OPTIONS = generateVisitDateOptions();
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -2469,39 +2530,6 @@ function showToast(msg) {
   el.classList.add("show");
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-}
-
-async function shareTouristSite() {
-  const shareData = {
-    title: "E-TOUR Singapore Attraction E-Tickets",
-    text: "Browse and share Singapore attraction ticket options.",
-    url: "https://maheshag69.github.io/E-TOUR/"
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-      showToast("✅ E-TOUR link shared!");
-      return;
-    }
-  } catch (error) {
-    if (error && error.name === "AbortError") return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(shareData.url);
-    showToast("🔗 E-TOUR link copied!");
-  } catch (error) {
-    const textarea = document.createElement("textarea");
-    textarea.value = shareData.url;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand("copy");
-    document.body.removeChild(textarea);
-    showToast("🔗 E-TOUR link copied!");
-  }
 }
 
 /* =========================================================
@@ -2619,6 +2647,12 @@ function renderTicketCard(item) {
     cardSub += q * Number(t.price || 0);
   });
 
+  const selectedDate = visitDates[item.id] || "";
+  const dateOptionsHtml = VISIT_DATE_OPTIONS.map(opt => {
+    const sel = opt === selectedDate ? " selected" : "";
+    return `<option value="${escapeHtml(opt)}"${sel}>${escapeHtml(opt)}</option>`;
+  }).join("");
+
   return `
     <article class="ticket-card ${cardQty > 0 ? "has-qty" : ""}">
       <div class="ticket-card-top">
@@ -2628,6 +2662,13 @@ function renderTicketCard(item) {
           ${renderMetaBadges(item)}
         </div>
         ${cardQty > 0 ? `<span class="line-subtotal-pill">${cardQty} ticket${cardQty > 1 ? "s" : ""} • $${cardSub}</span>` : ""}
+      </div>
+      <div class="visit-date-row">
+        <label class="visit-date-label" for="date-sel-${escapeHtml(item.id)}">📅 Date of Visit (Optional):</label>
+        <select id="date-sel-${escapeHtml(item.id)}" class="visit-date-select ${selectedDate ? "has-date" : ""}" onchange="updateVisitDate('${escapeHtml(item.id)}', this.value, this)">
+          <option value=""${selectedDate === "" ? " selected" : ""}>— Select Date (Optional) —</option>
+          ${dateOptionsHtml}
+        </select>
       </div>
       <div class="tiers-row">
         ${item.tiers.map(t => {
@@ -2655,6 +2696,20 @@ function renderTicketCard(item) {
   `;
 }
 
+function updateVisitDate(itemId, value, selectEl) {
+  if (value) {
+    visitDates[itemId] = value;
+    if (selectEl) selectEl.classList.add("has-date");
+  } else {
+    delete visitDates[itemId];
+    if (selectEl) selectEl.classList.remove("has-date");
+  }
+  const hasTickets = Object.keys(cart).some(k => k.startsWith(itemId + "::") && cart[k] > 0);
+  if (hasTickets) {
+    renderCart();
+  }
+}
+
 function updateCartQty(itemId, tierKey, delta) {
   const k = `${itemId}::${tierKey}`;
   const next = Math.max(0, (cart[k] || 0) + delta);
@@ -2672,6 +2727,7 @@ function removeCartLine(cartKey) {
 
 function clearCart() {
   cart = {};
+  visitDates = {};
   renderCustomerCatalog();
   renderCart();
   showToast("Order cart cleared");
@@ -2683,6 +2739,7 @@ function getOrderSummaryData() {
   let grandTotal = 0;
 
   appState.items.forEach(item => {
+    const selectedDate = visitDates[item.id] || "";
     item.tiers.forEach(t => {
       const cartKey = `${item.id}::${t.key}`;
       const qty = cart[cartKey] || 0;
@@ -2693,8 +2750,10 @@ function getOrderSummaryData() {
         grandTotal += sub;
         lines.push({
           cartKey,
+          itemId: item.id,
           name: item.name,
           tierLabel: t.label,
+          visitDate: selectedDate,
           qty,
           unit,
           sub,
@@ -2725,6 +2784,7 @@ function renderCart() {
       <div>
         <div class="cart-row-name">${escapeHtml(ln.name)}</div>
         <div class="cart-row-meta">${escapeHtml(ln.tierLabel)} × ${ln.qty} (${ln.isEnquiry ? "Enquire Price" : "@ $" + ln.unit})</div>
+        ${ln.visitDate ? `<span class="cart-row-date">📅 ${escapeHtml(ln.visitDate)}</span>` : ""}
       </div>
       <div class="cart-row-right">
         <span class="cart-row-price">${ln.isEnquiry ? "Quote" : "$" + ln.sub}</span>
@@ -2755,6 +2815,9 @@ function formatCustomerWhatsappMessage() {
 
   lines.forEach((ln, idx) => {
     out.push(`${idx + 1}. *${ln.name}*`);
+    if (ln.visitDate) {
+      out.push(`   📅 Date: ${ln.visitDate}`);
+    }
     if (ln.isEnquiry) {
       out.push(`   • ${ln.tierLabel}: ${ln.qty} × _(Please quote rate)_`);
     } else {

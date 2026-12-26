@@ -128,6 +128,15 @@
     justify-content: center;
     overflow: hidden;
   }
+  .logo-share-link {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .logo-share-link:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
   .logo-circle-box img {
     width: 100%;
     height: 100%;
@@ -844,7 +853,9 @@
 
   <div class="hero-overlay-wrap">
     <div class="hero-brand-cluster">
-      <div class="logo-circle-box" id="emblemContainer"></div>
+      <a class="logo-share-link" href="https://tinyurl.com/etour-tickets" target="_blank" rel="noopener noreferrer" aria-label="Open E-TOUR booking page to share" title="Open E-TOUR booking page to share">
+        <div class="logo-circle-box" id="emblemContainer"></div>
+      </a>
       <div class="hero-titles">
         <h1 id="heroTitleDisplay"><span class="brand-e">E-</span><span class="brand-tur">TOUR</span> Singapore Attraction E-Tickets</h1>
         <div class="hero-contact-strip">

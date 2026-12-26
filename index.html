@@ -2539,11 +2539,14 @@ function renderBrandingAssets() {
   const cfg = appState.config;
 
   const skyBox = document.getElementById("skylineContainer");
-  const skySrc = cfg.skylineDataUrl || "FB page.JPG";
-  skyBox.innerHTML = `<img src="${escapeHtml(skySrc)}" alt="E-TOUR Singapore Skyline" class="skyline-backdrop" onerror="this.parentElement.innerHTML = SVG_SKYLINE_FALLBACK;">`;
+  if (cfg.skylineDataUrl) {
+    skyBox.innerHTML = `<img src="${escapeHtml(cfg.skylineDataUrl)}" alt="E-TOUR Singapore Skyline" class="skyline-backdrop" onerror="this.parentElement.innerHTML = SVG_SKYLINE_FALLBACK;">`;
+  } else {
+    skyBox.innerHTML = SVG_SKYLINE_FALLBACK;
+  }
 
   const embBox = document.getElementById("emblemContainer");
-  const embSrc = cfg.emblemDataUrl || "WAPP.PNG";
+  const embSrc = cfg.emblemDataUrl || "e-tour-logo.png";
   embBox.innerHTML = `<img src="${escapeHtml(embSrc)}" alt="E-TOUR Logo" onerror="this.parentElement.innerHTML = SVG_EMBLEM_FALLBACK;">`;
 
   const titleEl = document.getElementById("heroTitleDisplay");

@@ -2442,7 +2442,8 @@ const DEFAULT_DATA = {
   ]
 };
 
-const STORAGE_KEY = "etour_sg_etickets_v3";
+const STORAGE_KEY = "etour_sg_etickets_v4";
+const LEGACY_STORAGE_KEYS = ["etour_sg_etickets_v3"];
 let activeCategory = "ALL";
 let adminUnlocked = false;
 let cart = {}; // { "itemId::tierKey": qty }
@@ -2480,6 +2481,12 @@ function escapeHtml(str) {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+}
+
+function clearLegacyStorage() {
+  try {
+    LEGACY_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
   } catch (e) {}
 }
 
@@ -2522,6 +2529,7 @@ function loadInitialState() {
   return normalizeCatalogPriceOrder(JSON.parse(JSON.stringify(DEFAULT_DATA)));
 }
 
+clearLegacyStorage();
 let appState = loadInitialState();
 
 function showToast(msg) {
@@ -3119,9 +3127,12 @@ function applyCustomDelta() {
 
 function admResetBaseline() {
   appState = normalizeCatalogPriceOrder(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  const embedded = document.getElementById("embeddedEtourState");
+  if (embedded) embedded.remove();
   saveState();
   populateAdminFields();
   renderAdminTable();
+  renderCustomerCatalog();
   renderBrandingAssets();
   showToast("Reset to Dec 2026 Default Catalog (Prices Ascending)");
 }

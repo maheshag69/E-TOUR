@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E-TOUR Singapore Attraction E-Tickets — Order Form &amp; Price Manager</title>
+<script>
+  if (new URLSearchParams(location.search).get("v") !== "20261227-v4") {
+    const url = new URL(location.href);
+    url.searchParams.set("v", "20261227-v4");
+    location.replace(url.toString());
+  }
+</script>
 <style>
   :root {
     --teal: #0d9488;
